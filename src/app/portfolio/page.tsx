@@ -1,8 +1,12 @@
-import React from "react";
 import { redirect } from "next/navigation";
-import { getPortfolioData } from "@/lib/portfolio";
 import { isValidSlimeId } from "@/lib/slimes";
-import { PortfolioShell } from "@/components/PortfolioShell";
+
+const MODE_ANCHOR = {
+  recruiter: "#pip",
+  engineer: "#hex",
+  client: "#sol",
+  curious: "#moss",
+} as const;
 
 interface PortfolioPageProps {
   searchParams: Promise<{ mode?: string }>;
@@ -12,12 +16,8 @@ export default async function PortfolioPage({
   searchParams,
 }: PortfolioPageProps) {
   const params = await searchParams;
-
-  if (!isValidSlimeId(params.mode)) {
-    redirect("/");
+  if (isValidSlimeId(params.mode)) {
+    redirect(`/${MODE_ANCHOR[params.mode]}`);
   }
-
-  const data = getPortfolioData();
-
-  return <PortfolioShell data={data} initialMode={params.mode} />;
+  redirect("/");
 }

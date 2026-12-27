@@ -73,7 +73,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white/80 px-3 py-1.5 text-xs font-semibold text-zinc-800 backdrop-blur-sm transition hover:bg-zinc-900/5 dark:border-white/15 dark:bg-white/[0.06] dark:text-zinc-100 dark:hover:bg-white/15 ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-zinc-900/15 bg-white/80 text-xs font-semibold text-zinc-800 backdrop-blur-sm transition hover:bg-zinc-900/5 dark:border-white/15 dark:bg-white/[0.06] dark:text-zinc-100 dark:hover:bg-white/15 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5 ${className}`}
     >
       {isDark ? (
         <>

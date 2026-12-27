@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Inter,
   JetBrains_Mono,
@@ -23,9 +23,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Slime Council Portfolio",
+  title: "James Plete | Software Developer",
   description:
-    "An interactive portfolio guided by four personality slimes that adapt the entire experience to who is visiting.",
+    "Software developer portfolio of James Plete, guided by four playful chibi slimes.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#141416" },
+  ],
 };
 
 export default function RootLayout({

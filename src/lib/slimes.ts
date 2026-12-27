@@ -10,15 +10,15 @@ export const SLIME_ORDER: SlimeId[] = [
 export const SLIMES: Record<SlimeId, SlimePersona> = {
   recruiter: {
     id: "recruiter",
-    name: "Pip",
-    title: "Hiring & Impact Guide",
-    visitorLabel: "Recruiter / HR",
-    archetypeName: "Executive Bento Dossier",
-    shortTagline: "Fast highlights, verified metrics & 30-second resume view",
+    name: "Prep",
+    title: "HR & Career Side",
+    visitorLabel: "HR / Recruiter",
+    archetypeName: "Career & Experience",
+    shortTagline: "Credentials, internship, and interview-ready highlights",
     greeting:
-      "Hi! I'm Pip! I packed everything you need into a super-scannable dossier—impact metrics, career timeline, and role fit. Ask me anything about experience or availability!",
+      "Hi! I'm Prep, the HR-focused side of James. Everything is organized for a quick, clear look at experience, impact, and role fit!",
     handoffLine:
-      "Ooh, hiring & impact numbers? That's my specialty—let me jump in!",
+      "Career track or role fit? That's my department. Let me jump in!",
     primaryColor: "#ec4899",
     secondaryColor: "#f9a8d4",
     accentGlow: "rgba(236, 72, 153, 0.35)",
@@ -43,7 +43,7 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
       "How does the RAG architecture on this site work?",
     ],
     scrollQuips: {
-      hero: "Everything above the fold—zero fluff!",
+      hero: "Everything above the fold, zero fluff!",
       projects: "Check out those bolded impact numbers!",
       experience: "Consistent progression & shipped systems.",
       skills: "Battle-tested in production, not just tutorials.",
@@ -52,17 +52,17 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
   engineer: {
     id: "engineer",
     name: "Hex",
-    title: "Architecture & Systems Guide",
+    title: "Engineer & Tech Side",
     visitorLabel: "Engineer / Tech Lead",
-    archetypeName: "IDE / Terminal Workbench",
-    shortTagline: "System design, trade-offs, code quality & live RAG inspector",
+    archetypeName: "Projects & Architecture",
+    shortTagline: "Tech stack, system architecture, and engineering trade-offs",
     greeting:
-      "Hey. I'm Hex. I stripped out the marketing fluff and opened the workbench. Inspect the architecture notes, trade-offs, or watch the hybrid RAG retrieval scores live.",
+      "Hey. I'm Hex, the tech-focused side of James. Click any project to inspect the stack, architecture, and real trade-offs.",
     handoffLine:
-      "Wait—that's a systems question. Step aside, I'll walk through the architecture.",
-    primaryColor: "#6366f1",
-    secondaryColor: "#a5b4fc",
-    accentGlow: "rgba(99, 102, 241, 0.35)",
+      "Wait, that's a systems question. Step aside, I'll walk through the architecture.",
+    primaryColor: "#7aa2f7",
+    secondaryColor: "#bfdbfe",
+    accentGlow: "rgba(122, 162, 247, 0.32)",
     hoodStyle: "tall",
     specialtyDomains: [
       "architecture",
@@ -96,12 +96,12 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
   client: {
     id: "client",
     name: "Sol",
-    title: "Business & Delivery Guide",
+    title: "Systems & Client Side",
     visitorLabel: "Client / Founder",
-    archetypeName: "Studio / Agency Showcase",
-    shortTagline: "Problem → Solution → ROI, services & clear delivery timelines",
+    archetypeName: "Services & Delivery",
+    shortTagline: "Systems thinking, clear scope, and reliable client delivery",
     greeting:
-      "Welcome. I'm Sol. You care about shipping real products that move revenue and delight users—not jargon. Let's look at outcomes, timelines, and how we can build together.",
+      "Welcome. I'm Sol, the professional and systems-thinking side of James. Clear scope, structured delivery, and measurable outcomes.",
     handoffLine:
       "Talking business outcomes and timelines? Let me take the lead on this one.",
     primaryColor: "#ffffff",
@@ -140,12 +140,12 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
   curious: {
     id: "curious",
     name: "Moss",
-    title: "Story & Vibe Guide",
-    visitorLabel: "Curious / Non-Tech",
-    archetypeName: "Cozy RPG Storybook",
-    shortTagline: "Plain-English project quests, hobbies & interactive slime lore",
+    title: "Casual & Off-Clock Side",
+    visitorLabel: "Casual / Personal",
+    archetypeName: "Outside of Code",
+    shortTagline: "Nature trips, dungeon manhwa, coding contests, and good vibes",
     greeting:
-      "Yo! I'm Moss. No scary tech acronyms here—just cool things built from scratch, the stories behind them, and a little slime playground. Poke us if you want!",
+      "Yo! I'm Moss, the casual side of James. Outside the IDE it's nature trips, dungeon manhwa, and learning new things at our own pace. Padayon!",
     handoffLine:
       "Ooh, story time! Let me translate that into plain English for you.",
     primaryColor: "#10b981",
@@ -179,7 +179,7 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
       hero: "Welcome to the Slime Council tavern!",
       projects: "Each project is a quest we cleared together.",
       hobbies: "Yes, the slimes were inspired by dungeon manhwa.",
-      playground: "Try moving your cursor around—we're watching!",
+      playground: "Try moving your cursor around, we're watching!",
     },
   },
 };

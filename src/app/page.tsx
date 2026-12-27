@@ -1,18 +1,9 @@
 import React from "react";
-import { redirect } from "next/navigation";
-import { isValidSlimeId } from "@/lib/slimes";
-import { VisitorPicker } from "@/components/VisitorPicker";
+import { getPortfolioData } from "@/lib/portfolio";
+import { UnifiedPortfolio } from "@/components/UnifiedPortfolio";
 
-interface HomePageProps {
-  searchParams: Promise<{ mode?: string }>;
-}
+export default function HomePage() {
+  const data = getPortfolioData();
 
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const params = await searchParams;
-
-  if (isValidSlimeId(params.mode)) {
-    redirect(`/portfolio?mode=${params.mode}`);
-  }
-
-  return <VisitorPicker />;
+  return <UnifiedPortfolio data={data} />;
 }
