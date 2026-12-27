@@ -1,0 +1,432 @@
+{
+  "owner": {
+    "name": "Alex Rivera",
+    "handle": "@alexrivera",
+    "role": "Full-Stack & AI Product Engineer",
+    "location": "Remote · UTC+8 (Global Async Friendly)",
+    "email": "hello@example.com",
+    "github": "https://github.com/example",
+    "linkedin": "https://linkedin.com/in/example",
+    "availability": "Open to Senior Product Engineer roles & select Q2 client builds",
+    "resumeUrl": "#resume-summary",
+    "headlineByMode": {
+      "recruiter": "Full-stack & AI engineer shipping high-impact products end to end.",
+      "engineer": "Pragmatic TypeScript, Next.js & systems architecture built for speed.",
+      "client": "Turning founder ideas into fast, revenue-ready web products.",
+      "curious": "Building playful, intelligent apps that feel effortless to use."
+    },
+    "pitchByMode": {
+      "recruiter": "5+ years shipping full-stack TypeScript/React products and applied AI workflows. Track record of cutting latency by 60%+, lifting activation metrics, and owning features from RFC to production monitoring.",
+      "engineer": "Focused on strict TypeScript, React/Next.js internals, PostgreSQL/pgvector, and deterministic-first AI pipelines (hybrid retrieval, structured tool calling, evals). I prefer boring infrastructure where it counts and craft where users feel it.",
+      "client": "Whether you need an AI-powered MVP in 4 weeks or a slow legacy app rebuilt into a conversion engine, I partner directly with founders to ship polished, maintainable software without agency bloat.",
+      "curious": "Think of me as a digital craftsperson: I mix software engineering, AI, and game-like UI touches to build tools people genuinely enjoy opening every day."
+    }
+  },
+  "stats": [
+    { "label": "Years Shipping", "value": "5+", "detail": "Startups & product teams" },
+    { "label": "Products Launched", "value": "14", "detail": "Web apps, APIs & AI tools" },
+    { "label": "P95 Latency Cut", "value": "-64%", "detail": "Across core search & RAG paths" },
+    { "label": "Client Retention", "value": "92%", "detail": "Repeat founders & long-term partners" }
+  ],
+  "skills": [
+    {
+      "category": "Frontend & Interactive UI",
+      "items": [
+        { "name": "TypeScript", "level": "Expert", "note": "Strict typing across full-stack contracts" },
+        { "name": "React & Next.js", "level": "Expert", "note": "App Router, RSC, streaming UI" },
+        { "name": "Tailwind CSS & Motion", "level": "Advanced", "note": "Design systems, micro-interactions, Canvas" }
+      ]
+    },
+    {
+      "category": "AI & Retrieval Systems",
+      "items": [
+        { "name": "Hybrid RAG", "level": "Advanced", "note": "Lexical + vector search, chunking & reranking" },
+        { "name": "Tool-Calling Agents", "level": "Advanced", "note": "Structured outputs, guardrails & handoffs" },
+        { "name": "LLM Evals & Cost Control", "level": "Proficient", "note": "Caching, rate limiting, latency budgets" }
+      ]
+    },
+    {
+      "category": "Backend & Infrastructure",
+      "items": [
+        { "name": "Node.js & PostgreSQL", "level": "Advanced", "note": "Schema design, indexing, pgvector" },
+        { "name": "REST / tRPC / WebSockets", "level": "Advanced", "note": "Type-safe APIs & real-time updates" },
+        { "name": "Vercel / Docker / CI", "level": "Proficient", "note": "Zero-downtime deploys & observability" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "slime-council-portfolio",
+      "title": "Slime Council Adaptive Portfolio",
+      "year": "2026",
+      "role": "Creator & Architect",
+      "techStack": ["Next.js 15", "TypeScript", "Tailwind v4", "Framer Motion", "Hybrid RAG", "2D Canvas"],
+      "liveUrl": "#top",
+      "repoUrl": "https://github.com/example/slime-portfolio",
+      "metrics": [
+        { "label": "UI Archetypes", "value": "4" },
+        { "label": "RAG Query Time", "value": "<12ms" },
+        { "label": "DB Infra Cost", "value": "$0/mo" }
+      ],
+      "architectureNotes": "Build-time Markdown/JSON chunking compiles a static TF-IDF + hashed semantic vector index into src/data/rag-index.json. Runtime /api/chat executes hybrid cosine + lexical scoring, detects domain mismatches to trigger multi-slime handoffs, and emits typed page actions.",
+      "tradeoffs": "Chose build-time local indexing over an external vector database to keep cold starts under 15ms and hosting cost at $0. Trade-off: updating knowledge requires a rebuild, which fits a personal portfolio's git-driven workflow.",
+      "roiSummary": "Turns a passive resume link into an interactive, tailored pitch deck that adapts to recruiters, CTOs, and prospective clients automatically.",
+      "plainEnglishStory": "Instead of one boring webpage that talks the same way to everyone, four tiny slime characters run the site and rearrange the whole room depending on who walks in!",
+      "variants": {
+        "recruiter": {
+          "badge": "Featured · AI + UX",
+          "headline": "Adaptive multi-persona portfolio with live RAG assistant",
+          "summary": "Engineered a 4-mode portfolio that restructures layout and content per visitor persona, backed by a zero-cost hybrid RAG guide.",
+          "highlights": [
+            "4 distinct UI archetypes switchable via UI or shareable ?mode= links",
+            "Sub-15ms build-time hybrid retrieval with specialist handoffs",
+            "Custom interactive jelly-physics canvas avatars with cursor tracking"
+          ]
+        },
+        "engineer": {
+          "badge": "src/lib/rag.ts",
+          "headline": "Zero-DB Hybrid RAG + Multi-Agent Handoff Engine",
+          "summary": "Deterministic-first retrieval combining IDF-weighted lexical scoring with hashed n-gram cosine similarity, plus typed UI action dispatch.",
+          "highlights": [
+            "Build-time indexer (scripts/build-rag-index.ts) outputs typed JSON index",
+            "Domain-classifier routes out-of-scope questions to specialist personas",
+            "Pluggable LLM provider adapter with offline persona-aware fallback"
+          ]
+        },
+        "client": {
+          "badge": "Interactive Showcase",
+          "headline": "Personalization engine that speaks each buyer's language",
+          "summary": "Demonstrates how AI and adaptive UI can tailor messaging, proof points, and calls-to-action to each visitor segment.",
+          "highlights": [
+            "Shareable persona links for targeted outreach (?mode=client)",
+            "Interactive guide answers buyer objections 24/7",
+            "Memorable brand craft that stands out in crowded markets"
+          ]
+        },
+        "curious": {
+          "badge": "Quest #1 · Meta!",
+          "headline": "You're standing inside this project right now!",
+          "summary": "Four colorful slimes teamed up to host this website, track your mouse with their eyes, and reshape the entire page to match your vibe.",
+          "highlights": [
+            "Switch slimes at the top to watch the entire world transform",
+            "Ask Pip a nerdy coding question and watch Hex interrupt!",
+            "Built with squishy spring physics—try poking a slime"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pulse-docs-rag",
+      "title": "PulseDocs Knowledge Copilot",
+      "year": "2025",
+      "role": "Lead Full-Stack Engineer",
+      "techStack": ["Next.js", "PostgreSQL", "pgvector", "TypeScript", "Redis", "Streaming SSE"],
+      "liveUrl": "https://example.com/pulsedocs",
+      "repoUrl": "https://github.com/example/pulsedocs",
+      "metrics": [
+        { "label": "Ticket Deflection", "value": "41%" },
+        { "label": "P95 Retrieval", "value": "110ms" },
+        { "label": "Weekly Active Teams", "value": "85+" }
+      ],
+      "architectureNotes": "Multi-tenant ingestion pipeline using semantic heading-aware chunking, PostgreSQL pgvector HNSW indexes combined with tsvector full-text search via Reciprocal Rank Fusion (RRF), and citation verification before streaming tokens.",
+      "tradeoffs": "Used Postgres pgvector instead of a standalone vector DB to guarantee row-level tenant isolation inside existing SQL transactions, accepting slightly higher RAM usage for simpler security compliance.",
+      "roiSummary": "Cut Tier-1 support ticket volume by 41% within 60 days for SaaS teams, saving an estimated 18 hours/week per support lead.",
+      "plainEnglishStory": "A super-fast library assistant for companies that reads thousands of messy help manuals and answers customer questions with exact page citations.",
+      "variants": {
+        "recruiter": {
+          "badge": "41% Ticket Deflection",
+          "headline": "Enterprise RAG support copilot serving 85+ teams",
+          "summary": "Led architecture and delivery of a cited knowledge assistant that reduced customer support tickets by 41% in two months.",
+          "highlights": [
+            "Owned ingestion, hybrid search, streaming UI, and analytics dashboard",
+            "Reduced P95 search latency from 310ms to 110ms via HNSW + RRF",
+            "Achieved 96% citation accuracy on automated eval suite"
+          ]
+        },
+        "engineer": {
+          "badge": "pgvector + RRF",
+          "headline": "Multi-Tenant Hybrid Search & Citation Verification",
+          "summary": "Combined pgvector HNSW cosine search with Postgres tsvector using Reciprocal Rank Fusion and strict RLS tenant boundaries.",
+          "highlights": [
+            "Heading-aware AST Markdown chunker preserving code blocks",
+            "Redis semantic cache cut LLM token spend by 34%",
+            "Automated golden-set retrieval evals in GitHub Actions"
+          ]
+        },
+        "client": {
+          "badge": "SaaS Case Study",
+          "headline": "Turned scattered docs into a 24/7 support deflection engine",
+          "summary": "Replaced slow keyword search with a cited AI assistant that solved 41% of repetitive support requests automatically.",
+          "highlights": [
+            "Shipped production MVP in 5 weeks with zero downtime rollout",
+            "Saved ~18 hours/week per support lead across pilot customers",
+            "Built-in analytics exposed the top 10 documentation gaps"
+          ]
+        },
+        "curious": {
+          "badge": "Quest #2 · The Librarian",
+          "headline": "A speed-reading helper that always shows its sources",
+          "summary": "Imagine never having to dig through 500 boring help articles again—just ask a question and get a straight answer with proof.",
+          "highlights": [
+            "Never makes stuff up: every answer links to the real paragraph",
+            "Finds answers in about a tenth of a second",
+            "Helped support teams get their afternoons back"
+          ]
+        }
+      }
+    },
+    {
+      "id": "alumnity-network",
+      "title": "Alumnity Community Platform",
+      "year": "2025",
+      "role": "Full-Stack Product Engineer",
+      "techStack": ["React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+      "liveUrl": "https://example.com/alumnity",
+      "repoUrl": "https://github.com/example/alumnity",
+      "metrics": [
+        { "label": "Active Alumni", "value": "3.2k" },
+        { "label": "Mentorship Matches", "value": "420+" },
+        { "label": "Onboarding Completion", "value": "+38%" }
+      ],
+      "architectureNotes": "Role-based alumni directory, mentorship matching queue, and event RSVP system with optimistic UI updates and normalized relational schema.",
+      "tradeoffs": "Prioritized a clean, responsive web experience with PWA installability over maintaining separate iOS/Android codebases, cutting maintenance cost in half.",
+      "roiSummary": "Lifted alumni onboarding completion by 38% and generated 420+ verified student-mentor connections in the first semester.",
+      "plainEnglishStory": "A cozy digital campus where graduates and students find mentors, share job leads, and keep their school community alive.",
+      "variants": {
+        "recruiter": {
+          "badge": "+38% Activation",
+          "headline": "Alumni mentorship & career networking platform",
+          "summary": "Redesigned onboarding and built the mentor-matching workflow for 3,200+ active members, boosting completion by 38%.",
+          "highlights": [
+            "Facilitated 420+ verified mentorship matches in launch semester",
+            "Built role-based access control, event RSVPs, and directory search",
+            "Collaborated directly with stakeholders on UX research & iteration"
+          ]
+        },
+        "engineer": {
+          "badge": "Full-Stack Relational",
+          "headline": "RBAC Directory, Matching Engine & Optimistic UI",
+          "summary": "Normalized Postgres schema with composite trigram search indexes, optimistic mutation hooks, and strict API contract validation.",
+          "highlights": [
+            "Sub-50ms filtered directory queries via GIN trigram indexes",
+            "End-to-end typed API payloads with zero runtime schema drift",
+            "Incremental static + dynamic caching for public event pages"
+          ]
+        },
+        "client": {
+          "badge": "Community Growth",
+          "headline": "Revitalized alumni engagement & mentorship matching",
+          "summary": "Replaced spreadsheets and dead Facebook groups with a dedicated hub that grew active participation to 3,200+ members.",
+          "highlights": [
+            "38% jump in completed profiles after streamlining onboarding",
+            "Automated mentor-student introductions saved staff hours weekly",
+            "Single web codebase works seamlessly across mobile and desktop"
+          ]
+        },
+        "curious": {
+          "badge": "Quest #3 · The Guild Hall",
+          "headline": "A friendly hangout connecting grads with students",
+          "summary": "Helps people who graduated from the same school give career advice, share opportunities, and host meetups without noisy social media.",
+          "highlights": [
+            "Over 420 mentor pairs matched and counting",
+            "Super easy 2-minute sign-up flow",
+            "Works smoothly on phones and laptops alike"
+          ]
+        }
+      }
+    },
+    {
+      "id": "canvas-flow-studio",
+      "title": "FlowCanvas Interactive Diagrammer",
+      "year": "2024",
+      "role": "Frontend & Graphics Engineer",
+      "techStack": ["TypeScript", "HTML5 Canvas", "React", "WebSockets", "CRDT"],
+      "liveUrl": "https://example.com/flowcanvas",
+      "repoUrl": "https://github.com/example/flowcanvas",
+      "metrics": [
+        { "label": "Frame Rate", "value": "60fps" },
+        { "label": "Concurrent Nodes", "value": "2,500+" },
+        { "label": "Bundle Size", "value": "48kb" }
+      ],
+      "architectureNotes": "Custom quadtree spatial index for viewport culling and hit-testing on 2D Canvas, paired with lightweight WebSocket delta broadcasts for multiplayer cursors.",
+      "tradeoffs": "Rendered nodes on HTML5 Canvas instead of DOM/SVG to sustain 60fps past 2,000 elements, using a thin accessible DOM overlay only for active text editing.",
+      "roiSummary": "Gave remote engineering teams a zero-lag architecture whiteboard that loads 3x faster than heavyweight enterprise tools.",
+      "plainEnglishStory": "An infinite digital whiteboard where teams can sketch ideas and see each other's cursors glide around in real time without any lag.",
+      "variants": {
+        "recruiter": {
+          "badge": "60fps Canvas",
+          "headline": "Multiplayer architecture whiteboard at 60fps",
+          "summary": "Built a high-performance 2D Canvas diagramming app supporting 2,500+ nodes and live multiplayer cursors in a 48kb bundle.",
+          "highlights": [
+            "Implemented spatial quadtree culling for buttery 60fps pan & zoom",
+            "Zero-dependency custom physics for smooth edge routing",
+            "Real-time collaborative editing via WebSockets"
+          ]
+        },
+        "engineer": {
+          "badge": "Quadtree + Canvas",
+          "headline": "Spatial Indexing & High-FPS 2D Canvas Engine",
+          "summary": "Viewport culling with a dynamic quadtree, offscreen canvas layer caching, and delta-compressed WebSocket state sync.",
+          "highlights": [
+            "Sustains 60fps with 2,500+ interactive nodes & bezier connectors",
+            "Hybrid Canvas rendering + accessible DOM input overlay",
+            "48kb gzipped core bundle with strict tree-shaking"
+          ]
+        },
+        "client": {
+          "badge": "Product Craft",
+          "headline": "Snappy visual tools that feel native in the browser",
+          "summary": "Proves that complex interactive browser apps can feel instant, responsive, and delightful—even on modest laptops.",
+          "highlights": [
+            "Loads 3x faster than bloated whiteboard suites",
+            "Live multiplayer cursors make remote workshops effortless",
+            "Clean export to PNG/SVG for instant slide decks"
+          ]
+        },
+        "curious": {
+          "badge": "Quest #4 · The Sketchpad",
+          "headline": "A super-smooth infinite doodle board for teams",
+          "summary": "Draw flowcharts, drag boxes around, and brainstorm with friends live—like sticky notes that never run out of wall space.",
+          "highlights": [
+            "Stays silky smooth even with thousands of sticky notes",
+            "See teammates' cursors zoom around in real time",
+            "Tiny download size so it opens in a blink"
+          ]
+        }
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-northstar",
+      "company": "Northstar AI Labs",
+      "role": "Senior Full-Stack Engineer",
+      "period": "2024 — Present",
+      "location": "Remote",
+      "impactBullets": [
+        "Architected PulseDocs hybrid RAG pipeline, cutting customer support tickets by 41% across 85+ SaaS teams.",
+        "Reduced P95 search and streaming latency by 64% through pgvector HNSW tuning and Redis semantic caching.",
+        "Mentored 3 mid-level engineers and established automated retrieval evaluation suites in CI."
+      ],
+      "techUsed": ["Next.js", "TypeScript", "PostgreSQL", "pgvector", "Redis", "AI SDK"],
+      "clientOutcome": "Took flagship AI product from prototype to 85+ paying teams in 9 months.",
+      "storyNote": "Where I fell in love with making AI assistants feel genuinely helpful and grounded instead of gimmicky."
+    },
+    {
+      "id": "exp-verve",
+      "company": "Verve Digital Studio",
+      "role": "Full-Stack Product Engineer",
+      "period": "2022 — 2024",
+      "location": "Hybrid / Remote",
+      "impactBullets": [
+        "Shipped 8+ client web platforms from Figma to production with a 92% repeat-client rate.",
+        "Built reusable React/Tailwind design systems that cut new project setup time by 45%.",
+        "Led performance audits that lifted Core Web Vitals scores above 95 across client storefronts."
+      ],
+      "techUsed": ["React", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL"],
+      "clientOutcome": "Helped early-stage founders launch MVPs in 4–6 weeks and close seed rounds.",
+      "storyNote": "Learned how to listen to non-technical founders and turn messy napkin sketches into real products."
+    },
+    {
+      "id": "exp-spark",
+      "company": "SparkGrid Systems",
+      "role": "Frontend Engineer",
+      "period": "2021 — 2022",
+      "location": "On-site",
+      "impactBullets": [
+        "Built real-time telemetry dashboards visualizing 50k+ daily sensor events.",
+        "Migrated legacy JavaScript codebase to strict TypeScript, cutting production UI regressions by 52%."
+      ],
+      "techUsed": ["TypeScript", "React", "Canvas", "WebSockets"],
+      "clientOutcome": "Gave operations teams instant visibility into field hardware health.",
+      "storyNote": "My origin story in graphics, animation loops, and making data look clean and alive."
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-mvp",
+      "title": "AI-Powered MVP Sprint",
+      "idealFor": "Founders validating a new product or RAG workflow",
+      "timeline": "3 — 5 weeks",
+      "deliverables": [
+        "Production Next.js + TypeScript web application",
+        "Grounded RAG / AI assistant with cost guardrails",
+        "Clean deployment, analytics & handoff docs"
+      ]
+    },
+    {
+      "id": "srv-ui",
+      "title": "Interactive Frontend & Design System",
+      "idealFor": "Teams wanting memorable, high-converting product UX",
+      "timeline": "2 — 4 weeks",
+      "deliverables": [
+        "Custom interactive components, motion & Canvas visuals",
+        "Accessible Tailwind component library",
+        "Core Web Vitals & responsiveness overhaul"
+      ]
+    },
+    {
+      "id": "srv-advisory",
+      "title": "RAG & Architecture Audit",
+      "idealFor": "Engineering teams improving AI accuracy, latency or cost",
+      "timeline": "1 — 2 weeks",
+      "deliverables": [
+        "Chunking, hybrid search & prompt evaluation review",
+        "Latency & token-cost optimization roadmap",
+        "Hands-on pairing to land the top fixes"
+      ]
+    }
+  ],
+  "hobbies": [
+    {
+      "title": "Dungeon & Fantasy Manhwa",
+      "emoji": "🗡️",
+      "description": "Big fan of expressive chibi squads and labyrinth-building webtoons—directly inspired the four hooded slimes hosting this site!"
+    },
+    {
+      "title": "Creative Coding & Toy Physics",
+      "emoji": "🫧",
+      "description": "Building squishy spring simulations, eye-tracking critters, and tiny browser toys on rainy weekends."
+    },
+    {
+      "title": "Pour-Over Coffee Tinkering",
+      "emoji": "☕",
+      "description": "Obsessing over grind size and bloom timing like it's a database query plan."
+    },
+    {
+      "title": "Indie Co-op Games",
+      "emoji": "🎮",
+      "description": "Always down for roguelikes, factory builders, and games with way too many spreadsheets."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t-vp-eng",
+      "quote": "Alex owned our search and streaming overhaul from RFC to production—cutting P95 latency by 64% and raising the bar for the entire team.",
+      "author": "Maya Chen",
+      "role": "VP of Engineering, Northstar AI Labs",
+      "modes": ["recruiter", "engineer"]
+    },
+    {
+      "id": "t-founder",
+      "quote": "We went from rough wireframes to a live, paying product in 5 weeks. Zero agency fluff, clear weekly milestones, and 41% fewer support tickets.",
+      "author": "David Okafor",
+      "role": "Co-Founder & CEO, PulseDocs",
+      "modes": ["client", "recruiter"]
+    },
+    {
+      "id": "t-staff-eng",
+      "quote": "Rare mix of deep TypeScript rigor and genuine product taste. His architecture docs are the clearest I've reviewed in a decade.",
+      "author": "Liam Patel",
+      "role": "Staff Engineer, Verve Digital Studio",
+      "modes": ["engineer", "curious"]
+    },
+    {
+      "id": "t-designer",
+      "quote": "Working with Alex feels like co-op mode—he turns tricky ideas into smooth, joyful interfaces people actually smile when using.",
+      "author": "Hana Sato",
+      "role": "Lead Product Designer, Alumnity",
+      "modes": ["curious", "client"]
+    }
+  ]
+}
