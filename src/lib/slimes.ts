@@ -145,7 +145,7 @@ export const SLIMES: Record<SlimeId, SlimePersona> = {
     archetypeName: "Outside of Code",
     shortTagline: "Nature trips, dungeon manhwa, coding contests, and good vibes",
     greeting:
-      "Yo! I'm Moss, the casual side of James. Outside the IDE it's nature trips, dungeon manhwa, and learning new things at our own pace. Padayon!",
+      "Yo! I'm Moss, the casual side of James. Outside the IDE it's nature trips, dungeon manhwa, and learning new things at our own pace.",
     handoffLine:
       "Ooh, story time! Let me translate that into plain English for you.",
     primaryColor: "#10b981",

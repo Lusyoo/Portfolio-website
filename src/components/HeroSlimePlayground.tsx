@@ -87,7 +87,7 @@ const HEX_REPLY_LINES = ["SHIPPED.", "DONE.", "WORKS ON MY MACHINE."];
 const SOL_SUPERVISE_LINES = ["NOTED.", "ON SCHEDULE.", "GOOD PACE.", "LOOKING SOLID.", "LOGGING..."];
 const SOL_CHECKIN_LINES = ["CHECKING IN.", "HOW'S THE BUILD?", "STATUS CHECK."];
 const SOL_SCOLD_LINES = ["MOSS, FOCUS.", "BEHAVE.", "CALM DOWN, MOSS."];
-const MOSS_PLAY_LINES = ["BOING!", "HEHE!", "WOO!", "PADAYON!", "SQUISH!"];
+const MOSS_PLAY_LINES = ["BOING!", "HEHE!", "WOO!", "SQUISH!"];
 const MOSS_RUN_LINES = ["NYOOM!", "WHEEE!", "CATCH ME!"];
 
 const POP_LINES: Record<SlimeAction, Record<SlimeId, string>> = {

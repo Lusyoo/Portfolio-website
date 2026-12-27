@@ -110,7 +110,7 @@ export function HobbyIcon({
     );
   }
 
-  // 3: Always Learning (Padayon!) — Violet Compass + Coral/Gold Needle
+  // 3: Always Learning — Violet Compass + Coral/Gold Needle
   return (
     <svg
       viewBox="0 0 24 24"
