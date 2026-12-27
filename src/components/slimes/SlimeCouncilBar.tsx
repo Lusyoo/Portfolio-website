@@ -96,7 +96,7 @@ export function SlimeCouncilBar({ ownerName }: SlimeCouncilBarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/85 text-zinc-900 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#141416]/85 dark:text-zinc-100">
+    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#faf9f6]/85 text-zinc-900 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#141416]/85 dark:text-zinc-100">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-6 py-4 sm:px-8 lg:px-10">
         {/* Left: Mobile JL monogram with 4-slime colored border | Desktop dots + name */}
         <a
@@ -203,7 +203,7 @@ export function SlimeCouncilBar({ ownerName }: SlimeCouncilBarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-zinc-200/70 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/95 md:hidden"
+            className="overflow-hidden border-t border-stone-200/80 bg-[#faf9f6]/95 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/95 md:hidden"
           >
             <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6">
               {NAV_LINKS.map((item) => {

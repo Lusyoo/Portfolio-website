@@ -168,7 +168,7 @@ export function SlimeLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 text-zinc-900 dark:bg-[#141416] dark:text-zinc-100"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#faf9f6] px-6 text-zinc-900 dark:bg-[#141416] dark:text-zinc-100"
           role="status"
           aria-live="polite"
           aria-label="Loading portfolio"

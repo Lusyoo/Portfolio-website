@@ -101,7 +101,7 @@ export function ProjectWalkthroughModal({
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl dark:border-white/12 dark:bg-[#141416] dark:text-zinc-100 sm:max-h-[88vh] sm:rounded-3xl"
+            className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-stone-200 bg-[#faf9f6] text-zinc-900 shadow-2xl dark:border-white/12 dark:bg-[#141416] dark:text-zinc-100 sm:max-h-[88vh] sm:rounded-3xl"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-zinc-200/80 px-6 py-5 dark:border-white/10 sm:px-8 sm:py-6">

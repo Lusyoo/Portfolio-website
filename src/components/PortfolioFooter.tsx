@@ -29,7 +29,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
 
   return (
     <>
-      <footer className="border-t border-zinc-200/70 bg-white text-zinc-600 transition-colors duration-300 dark:border-white/10 dark:bg-[#141416] dark:text-zinc-400">
+      <footer className="border-t border-stone-200/80 bg-[#faf9f6] text-zinc-600 transition-colors duration-300 dark:border-white/10 dark:bg-[#141416] dark:text-zinc-400">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-5 px-6 py-12 text-center sm:px-8 lg:px-10">
           <div className="space-y-1">
             <div className="text-sm font-bold text-zinc-950 dark:text-white">
@@ -78,7 +78,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 380, damping: 26 }}
-            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white/90 px-4 py-2.5 text-xs font-semibold text-zinc-900 shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white dark:border-white/15 dark:bg-[#1e1e23]/90 dark:text-white dark:hover:bg-[#27272d]"
+            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-[#faf9f6]/92 px-4 py-2.5 text-xs font-semibold text-zinc-900 shadow-lg backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white dark:border-white/15 dark:bg-[#1e1e23]/90 dark:text-white dark:hover:bg-[#27272d]"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             <span>Top</span>

@@ -6,7 +6,7 @@
     scroll-behavior: smooth;
     color-scheme: light;
     scrollbar-width: thin;
-    scrollbar-color: #d4d4d8 #f4f4f5;
+    scrollbar-color: #d6d3cb #faf9f6;
     overflow-x: clip;
   }
 
@@ -37,17 +37,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f4f5;
+  background: #faf9f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border: 2px solid #f4f4f5;
+  background: #d6d3cb;
+  border: 2px solid #faf9f6;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #a8a29e;
 }
 
 html.dark ::-webkit-scrollbar-track,

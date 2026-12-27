@@ -95,7 +95,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
   return (
     <div
       id="top"
-      className="min-h-screen bg-white text-zinc-900 transition-colors duration-300 dark:bg-[#141416] dark:text-zinc-100"
+      className="min-h-screen bg-[#faf9f6] text-zinc-900 transition-colors duration-300 dark:bg-[#141416] dark:text-zinc-100"
     >
       <SlimeLoader />
       <SlimeCouncilBar ownerName={data.owner.name} />
