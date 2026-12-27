@@ -104,24 +104,65 @@ const POP_LINES: Record<SlimeAction, Record<SlimeId, string>> = {
 };
 
 export function HeroSlimePlayground() {
-  const [actors, setActors] = useState<Record<SlimeId, ActorState>>(INITIAL_ACTORS);
-  const actorsRef = useRef<Record<SlimeId, ActorState>>(INITIAL_ACTORS);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const elRefs = useRef<Record<SlimeId, HTMLDivElement | null>>({
+    recruiter: null,
+    engineer: null,
+    client: null,
+    curious: null,
+  });
+
+  // React state ONLY stores discrete UI props (action, facing, pop) — never 60fps x position!
+  const [uiActors, setUiActors] = useState<
+    Record<SlimeId, { action: SlimeAction; facing: 1 | -1; pop: string | null }>
+  >(() => ({
+    recruiter: { action: INITIAL_ACTORS.recruiter.action, facing: INITIAL_ACTORS.recruiter.facing, pop: INITIAL_ACTORS.recruiter.pop },
+    engineer: { action: INITIAL_ACTORS.engineer.action, facing: INITIAL_ACTORS.engineer.facing, pop: INITIAL_ACTORS.engineer.pop },
+    client: { action: INITIAL_ACTORS.client.action, facing: INITIAL_ACTORS.client.facing, pop: INITIAL_ACTORS.client.pop },
+    curious: { action: INITIAL_ACTORS.curious.action, facing: INITIAL_ACTORS.curious.facing, pop: INITIAL_ACTORS.curious.pop },
+  }));
+
+  const actorsRef = useRef<Record<SlimeId, ActorState>>({
+    recruiter: { ...INITIAL_ACTORS.recruiter },
+    engineer: { ...INITIAL_ACTORS.engineer },
+    client: { ...INITIAL_ACTORS.client },
+    curious: { ...INITIAL_ACTORS.curious },
+  });
   const interactCooldownRef = useRef(0);
 
   useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl) return;
+
     let rafId = 0;
+    let isVisible = true;
     let last = performance.now();
+
+    const applyPositions = () => {
+      for (const id of SLIME_ORDER) {
+        const el = elRefs.current[id];
+        if (el) {
+          el.style.transform = `translate3d(calc(${actorsRef.current[id].x}vw - 50%), 0, 0)`;
+        }
+      }
+    };
+
+    applyPositions();
 
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       interactCooldownRef.current = Math.max(0, interactCooldownRef.current - dt);
 
-      const next: Record<SlimeId, ActorState> = {
-        recruiter: { ...actorsRef.current.recruiter },
-        engineer: { ...actorsRef.current.engineer },
-        client: { ...actorsRef.current.client },
-        curious: { ...actorsRef.current.curious },
+      const next = actorsRef.current;
+      let uiChanged = false;
+
+      // Snapshot discrete UI fields before updating
+      const prevUi: Record<SlimeId, { action: SlimeAction; facing: 1 | -1; pop: string | null }> = {
+        recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: next.recruiter.pop },
+        engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: next.engineer.pop },
+        client: { action: next.client.action, facing: next.client.facing, pop: next.client.pop },
+        curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
       };
 
       for (const id of SLIME_ORDER) {
@@ -354,19 +395,79 @@ export function HeroSlimePlayground() {
         }
       }
 
-      actorsRef.current = next;
-      setActors(next);
-      rafId = requestAnimationFrame(tick);
+      // Apply GPU transform directly (zero React re-renders for movement!)
+      applyPositions();
+
+      // Only trigger a React update when action, facing, or speech bubble actually changed
+      for (const id of SLIME_ORDER) {
+        if (
+          prevUi[id].action !== next[id].action ||
+          prevUi[id].facing !== next[id].facing ||
+          prevUi[id].pop !== next[id].pop
+        ) {
+          uiChanged = true;
+          break;
+        }
+      }
+
+      if (uiChanged) {
+        setUiActors({
+          recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: next.recruiter.pop },
+          engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: next.engineer.pop },
+          client: { action: next.client.action, facing: next.client.facing, pop: next.client.pop },
+          curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
+        });
+      }
+
+      if (isVisible && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const start = () => {
+      if (rafId === 0 && isVisible && !document.hidden) {
+        last = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stop = () => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) start();
+        else stop();
+      },
+      { rootMargin: "100px 0px 100px 0px", threshold: 0.01 }
+    );
+    observer.observe(stageEl);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    start();
+
+    return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   const handleMeddle = (id: SlimeId) => {
     playSlimeVoice(id, 3);
-    const current = { ...actorsRef.current };
-    const clicked = { ...current[id] };
+    const clicked = actorsRef.current[id];
 
     if (clicked.action === "stumble" || clicked.action === "cry") {
       clicked.action = "mad";
@@ -382,27 +483,33 @@ export function HeroSlimePlayground() {
       clicked.pop = POP_LINES.stumble[id];
     }
 
-    current[id] = clicked;
-    actorsRef.current = current;
-    setActors(current);
+    setUiActors((prev) => ({
+      ...prev,
+      [id]: { action: clicked.action, facing: clicked.facing, pop: clicked.pop },
+    }));
   };
 
   return (
     <div
+      ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
       className="relative left-1/2 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
     >
       {SLIME_ORDER.map((id) => {
-        const actor = actors[id];
+        const actor = uiActors[id];
         const lane = DEPTH_LANE[id];
         return (
           <div
             key={id}
+            ref={(node) => {
+              elRefs.current[id] = node;
+            }}
             style={{
-              left: `${actor.x}%`,
+              left: 0,
               bottom: `${lane.bottom}px`,
               zIndex: lane.zIndex,
-              transform: "translateX(-50%)",
+              willChange: "transform",
+              transform: `translate3d(calc(${INITIAL_ACTORS[id].x}vw - 50%), 0, 0)`,
             }}
             className="absolute flex flex-col items-center"
           >

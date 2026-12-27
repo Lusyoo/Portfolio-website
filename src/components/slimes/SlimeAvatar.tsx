@@ -80,7 +80,30 @@ const GRAPHIC_PALETTE: Record<
   },
 };
 
-export function SlimeAvatar({
+// Single shared pointer tracker across all SlimeAvatar instances (avoids 16+ window listeners)
+const sharedPointer = { x: 0, y: 0, active: false };
+let pointerSubscribers = 0;
+
+function onGlobalPointerMove(e: PointerEvent) {
+  sharedPointer.x = e.clientX;
+  sharedPointer.y = e.clientY;
+  sharedPointer.active = true;
+}
+
+function subscribeGlobalPointer() {
+  if (pointerSubscribers === 0 && typeof window !== "undefined") {
+    window.addEventListener("pointermove", onGlobalPointerMove, { passive: true });
+  }
+  pointerSubscribers += 1;
+  return () => {
+    pointerSubscribers = Math.max(0, pointerSubscribers - 1);
+    if (pointerSubscribers === 0 && typeof window !== "undefined") {
+      window.removeEventListener("pointermove", onGlobalPointerMove);
+    }
+  };
+}
+
+export const SlimeAvatar = React.memo(function SlimeAvatar({
   slimeId,
   size = 96,
   expression = "idle",
@@ -93,7 +116,6 @@ export function SlimeAvatar({
   className = "",
 }: SlimeAvatarProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef({ x: 0, y: 0, active: false });
   const springRef = useRef({
     scaleX: 1,
     scaleY: 1,
@@ -134,11 +156,7 @@ export function SlimeAvatar({
   }, [expression]);
 
   useEffect(() => {
-    const handlePointerMove = (e: PointerEvent) => {
-      pointerRef.current = { x: e.clientX, y: e.clientY, active: true };
-    };
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handlePointerMove);
+    return subscribeGlobalPointer();
   }, []);
 
   useEffect(() => {
@@ -156,7 +174,10 @@ export function SlimeAvatar({
     const persona = SLIMES[slimeId];
     const pal = GRAPHIC_PALETTE[slimeId];
     let animId = 0;
+    let isVisible = true;
     let lastTime = performance.now();
+    let cachedRect: DOMRect | null = null;
+    let lastRectCheck = 0;
 
     const drawComicStar = (
       x: number,
@@ -248,12 +269,15 @@ export function SlimeAvatar({
       } else if (expr === "thinking") {
         lookX = Math.sin(t * 2.8) * s * 0.025;
         lookY = -s * 0.015;
-      } else if (pointerRef.current.active) {
-        const rect = canvas.getBoundingClientRect();
-        const rcx = rect.left + rect.width / 2;
-        const rcy = rect.top + rect.height / 2;
-        const dx = pointerRef.current.x - rcx;
-        const dy = pointerRef.current.y - rcy;
+      } else if (sharedPointer.active) {
+        if (!cachedRect || now - lastRectCheck > 280) {
+          cachedRect = canvas.getBoundingClientRect();
+          lastRectCheck = now;
+        }
+        const rcx = cachedRect.left + cachedRect.width / 2;
+        const rcy = cachedRect.top + cachedRect.height / 2;
+        const dx = sharedPointer.x - rcx;
+        const dy = sharedPointer.y - rcy;
         const dist = Math.hypot(dx, dy) || 1;
         const maxOffset = s * 0.028;
         const factor = Math.min(dist / 150, 1);
@@ -1323,11 +1347,52 @@ export function SlimeAvatar({
       }
 
       ctx.restore();
-      animId = requestAnimationFrame(draw);
+      if (isVisible && !document.hidden) {
+        animId = requestAnimationFrame(draw);
+      } else {
+        animId = 0;
+      }
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animId);
+    const startLoop = () => {
+      if (animId === 0 && isVisible && !document.hidden) {
+        lastTime = performance.now();
+        cachedRect = null;
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    const stopLoop = () => {
+      if (animId !== 0) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { rootMargin: "80px 0px 80px 0px", threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    // Draw initial frame once immediately so it's never blank
+    startLoop();
+
+    return () => {
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
   }, [slimeId, size]);
 
   return (
@@ -1350,4 +1415,4 @@ export function SlimeAvatar({
       aria-label={`${SLIMES[slimeId].name} the ${SLIMES[slimeId].visitorLabel} chibi slime`}
     />
   );
-}
+});

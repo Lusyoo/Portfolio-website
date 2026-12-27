@@ -8,6 +8,7 @@ type SkitId = "tower" | "pushers" | "parade" | "sleepy";
 
 const SKITS: SkitId[] = ["tower", "pushers", "parade", "sleepy"];
 const LAST_SKIT_KEY = "slime-loader-last-skit";
+const SEEN_SESSION_KEY = "slime-loader-seen";
 
 function pickNextSkit(): SkitId {
   try {
@@ -48,12 +49,21 @@ export function SlimeLoader() {
   const [skit, setSkit] = useState<SkitId>("tower");
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(SEEN_SESSION_KEY) === "1") {
+        setVisible(false);
+        return;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
     setSkit(pickNextSkit());
 
     let pageReady = document.readyState === "complete";
     let finished = false;
     const startTime = performance.now();
-    const minDurationMs = 2600;
+    const minDurationMs = 1400;
 
     const handleLoad = () => {
       pageReady = true;
@@ -86,7 +96,12 @@ export function SlimeLoader() {
         finished = true;
         setProgress(100);
         setScattering(true);
-        setTimeout(() => setVisible(false), 380);
+        try {
+          window.sessionStorage.setItem(SEEN_SESSION_KEY, "1");
+        } catch {
+          // Ignore storage errors
+        }
+        setTimeout(() => setVisible(false), 320);
         return;
       }
 
@@ -104,7 +119,12 @@ export function SlimeLoader() {
   const triggerSkip = React.useCallback(() => {
     if (scattering) return;
     setScattering(true);
-    setTimeout(() => setVisible(false), 320);
+    try {
+      window.sessionStorage.setItem(SEEN_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
+    setTimeout(() => setVisible(false), 260);
   }, [scattering]);
 
   useEffect(() => {
