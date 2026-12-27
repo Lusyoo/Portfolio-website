@@ -60,7 +60,7 @@ export function SectionSlimeBubble({
   return (
     <div
       ref={containerRef}
-      className="relative flex w-full items-center gap-3.5 sm:w-auto sm:flex-col sm:items-end sm:gap-0 sm:pt-14"
+      className="relative flex w-full items-center gap-3.5 sm:w-auto sm:flex-col sm:items-end sm:gap-0 sm:pt-20"
     >
       {/* Single SlimeAvatar shared across mobile & desktop (no duplicate hidden canvas!) */}
       <div className="relative shrink-0 sm:order-2">

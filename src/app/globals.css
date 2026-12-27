@@ -75,13 +75,3 @@ html.dark::-webkit-scrollbar-thumb:hover {
 .animate-float-slow {
   animation: float-slow 3.6s ease-in-out infinite;
 }
-
-/* Skip off-screen paint work for below-the-fold sections */
-#pip,
-#hex,
-#sol,
-#moss,
-#contact {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
