@@ -170,11 +170,11 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
             </div>
           </div>
 
-          {/* Desktop/Tablet Middle Brand & CTA Bar (hidden on mobile to avoid duplicate buttons) */}
-          <div className="mt-14 hidden items-center justify-between gap-5 sm:flex">
+          {/* Middle Brand & Social Pill Bar (pills centered on mobile, brand + pills on sm+) */}
+          <div className="mt-10 flex flex-col items-center justify-between gap-5 sm:mt-14 sm:flex-row">
             <a
               href="#top"
-              className="inline-flex items-center gap-3 transition hover:opacity-85"
+              className="hidden items-center gap-3 transition hover:opacity-85 sm:inline-flex"
             >
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-900/20 bg-white/80 font-mono text-xs font-black tracking-tight text-zinc-950 dark:border-white/20 dark:bg-white/[0.06] dark:text-white">
                 JL
@@ -184,7 +184,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               </span>
             </a>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               <a
                 href={`mailto:${data.owner.email}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/20 px-4 py-2 text-xs font-semibold text-zinc-900 transition hover:bg-zinc-900 hover:text-white dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-zinc-950"
