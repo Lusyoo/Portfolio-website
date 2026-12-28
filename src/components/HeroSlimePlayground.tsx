@@ -4,8 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { SlimeId } from "@/types/portfolio";
 import { SLIME_ORDER } from "@/lib/slimes";
-import { playSlimeVoice } from "@/lib/slimeVoice";
+import { playBlackVoice, playSlimeVoice } from "@/lib/slimeVoice";
 import { SlimeAvatar, type SlimeAction } from "@/components/slimes/SlimeAvatar";
+import { BlackSlime } from "@/components/slimes/BlackSlime";
+
+type PlaygroundPhase = "roam" | "tar_tie" | "dragging" | "captured" | "moss_eating";
 
 interface ActorState {
   id: SlimeId;
@@ -111,6 +114,14 @@ export function HeroSlimePlayground() {
     client: null,
     curious: null,
   });
+  const blackRef = useRef<HTMLDivElement | null>(null);
+  const tarRopeRef = useRef<HTMLDivElement | null>(null);
+
+  const [phase, setPhase] = useState<PlaygroundPhase>("roam");
+  const phaseRef = useRef<PlaygroundPhase>("roam");
+  const phaseTimerRef = useRef<number>(0);
+  const blackXRef = useRef<number>(92);
+  const [blackHovered, setBlackHovered] = useState(false);
 
   // React state ONLY stores discrete UI props (action, facing, pop) — never 60fps x position!
   const [uiActors, setUiActors] = useState<
@@ -139,11 +150,24 @@ export function HeroSlimePlayground() {
     let last = performance.now();
 
     const applyPositions = () => {
+      let minX = 100;
       for (const id of SLIME_ORDER) {
         const el = elRefs.current[id];
+        const x = actorsRef.current[id].x;
+        if (x < minX) minX = x;
         if (el) {
-          el.style.transform = `translate3d(calc(${actorsRef.current[id].x}vw - 50%), 0, 0)`;
+          el.style.transform = `translate3d(calc(${x}vw - 50%), 0, 0)`;
         }
+      }
+      if (blackRef.current) {
+        blackRef.current.style.transform = `translate3d(calc(${blackXRef.current}vw - 50%), 0, 0)`;
+      }
+      if (tarRopeRef.current) {
+        const startX = Math.max(-10, minX);
+        const endX = Math.min(118, blackXRef.current);
+        const width = Math.max(0, endX - startX);
+        tarRopeRef.current.style.left = `${startX}vw`;
+        tarRopeRef.current.style.width = `${width}vw`;
       }
     };
 
@@ -156,6 +180,7 @@ export function HeroSlimePlayground() {
 
       const next = actorsRef.current;
       let uiChanged = false;
+      const currentPhase = phaseRef.current;
 
       // Snapshot discrete UI fields before updating
       const prevUi: Record<SlimeId, { action: SlimeAction; facing: 1 | -1; pop: string | null }> = {
@@ -164,6 +189,79 @@ export function HeroSlimePlayground() {
         client: { action: next.client.action, facing: next.client.facing, pop: next.client.pop },
         curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
       };
+
+      // Handle Black tar-capture & Moss-eating scripted phases
+      if (currentPhase === "tar_tie") {
+        phaseTimerRef.current -= dt;
+        // Pull Black smoothly to x=88%
+        blackXRef.current += (88 - blackXRef.current) * Math.min(1, dt * 8);
+        if (phaseTimerRef.current <= 0) {
+          phaseRef.current = "dragging";
+          setPhase("dragging");
+          playBlackVoice(1);
+        }
+        applyPositions();
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
+      if (currentPhase === "dragging") {
+        const dragSpeed = 48; // vw/sec pulling everyone off to the right
+        blackXRef.current += dragSpeed * dt;
+        let allOffscreen = blackXRef.current > 114;
+        for (const id of SLIME_ORDER) {
+          next[id].x += dragSpeed * dt;
+          if (next[id].x < 112) allOffscreen = false;
+        }
+        applyPositions();
+        if (allOffscreen) {
+          phaseRef.current = "captured";
+          setPhase("captured");
+        }
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
+      if (currentPhase === "captured") {
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
+      if (currentPhase === "moss_eating") {
+        phaseTimerRef.current -= dt;
+        // Moss hops in from right edge chewing tar; others follow behind
+        next.curious.x += (62 - next.curious.x) * Math.min(1, dt * 4.5);
+        if (phaseTimerRef.current < 0.85) {
+          next.recruiter.x += (22 - next.recruiter.x) * Math.min(1, dt * 4);
+          next.engineer.x += (42 - next.engineer.x) * Math.min(1, dt * 4);
+          next.client.x += (80 - next.client.x) * Math.min(1, dt * 4);
+        }
+        applyPositions();
+        if (phaseTimerRef.current <= 0) {
+          phaseRef.current = "roam";
+          setPhase("roam");
+          for (const id of SLIME_ORDER) {
+            next[id].action = "run";
+            const dir = Math.random() > 0.5 ? 1 : -1;
+            next[id].vx = dir * SPEED_BY_SLIME[id];
+            next[id].facing = dir;
+            next[id].timer = 2.0 + Math.random() * 1.5;
+            next[id].pop = null;
+          }
+          setUiActors({
+            recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: "FREE!!" },
+            engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: "NEVER AGAIN." },
+            client: { action: next.client.action, facing: next.client.facing, pop: "BACK TO WORK." },
+            curious: { action: next.curious.action, facing: next.curious.facing, pop: "YUMMY!" },
+          });
+        }
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
 
       for (const id of SLIME_ORDER) {
         const a = next[id];
@@ -465,7 +563,59 @@ export function HeroSlimePlayground() {
     };
   }, []);
 
+  const handleCallBlack = () => {
+    if (phaseRef.current !== "roam") return;
+    playBlackVoice(2);
+    setBlackHovered(false);
+
+    // Pull any off-screen slimes onto the visible stage so all 4 visibly get tied up
+    const slots = [16, 34, 52, 68];
+    SLIME_ORDER.forEach((id, i) => {
+      const a = actorsRef.current[id];
+      if (a.x < 8 || a.x > 76) a.x = slots[i];
+      a.vx = 0;
+      a.targetId = null;
+      a.facing = 1;
+      a.action = id === "curious" ? "play" : id === "engineer" ? "mad" : "stumble";
+    });
+
+    blackXRef.current = 98;
+    phaseTimerRef.current = 1.15;
+    phaseRef.current = "tar_tie";
+    setPhase("tar_tie");
+
+    setUiActors({
+      recruiter: { action: "stumble", facing: 1, pop: "MY HAIR!!" },
+      engineer: { action: "mad", facing: 1, pop: "NOT THE TAR!!" },
+      client: { action: "stumble", facing: 1, pop: "UNSCHEDULED!!" },
+      curious: { action: "play", facing: 1, pop: "OOOOH STICKY!!" },
+    });
+  };
+
+  const handleMossEatTar = () => {
+    if (phaseRef.current !== "captured") return;
+    playSlimeVoice("curious", 4);
+
+    // Position Moss at the right edge ready to chomp in, others right behind
+    actorsRef.current.curious.x = 96;
+    actorsRef.current.recruiter.x = 112;
+    actorsRef.current.engineer.x = 116;
+    actorsRef.current.client.x = 120;
+
+    phaseTimerRef.current = 1.55;
+    phaseRef.current = "moss_eating";
+    setPhase("moss_eating");
+
+    setUiActors({
+      recruiter: { action: "cheer", facing: -1, pop: "GO MOSS!!" },
+      engineer: { action: "run", facing: -1, pop: "FINALLY..." },
+      client: { action: "run", facing: -1, pop: "RESUMING..." },
+      curious: { action: "play", facing: -1, pop: "NOM NOM NOM!!" },
+    });
+  };
+
   const handleMeddle = (id: SlimeId) => {
+    if (phaseRef.current !== "roam") return;
     playSlimeVoice(id, 3);
     const clicked = actorsRef.current[id];
 
@@ -489,12 +639,58 @@ export function HeroSlimePlayground() {
     }));
   };
 
+  const isTarred = phase === "tar_tie" || phase === "dragging";
+
   return (
     <div
       ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
       className="relative left-1/2 isolate z-0 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
     >
+      {/* Organic gooey sticky black tar tendrils connecting Black to all tied-up slimes */}
+      {isTarred && (
+        <div
+          ref={tarRopeRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[8px] z-[42] h-14 overflow-visible"
+        >
+          <svg
+            viewBox="0 0 400 56"
+            preserveAspectRatio="none"
+            className="h-full w-full overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]"
+          >
+            {/* Primary thick wavy tar strand with gooey drips */}
+            <path
+              d="M0 24 C35 16 62 34 105 22 C145 10 175 34 218 22 C262 11 295 33 340 21 C368 14 384 22 400 20 L400 31 C376 34 358 27 334 34 C322 38 320 48 313 48 C306 48 307 37 294 34 C258 26 232 41 196 34 C186 32 184 52 176 52 C169 52 170 35 156 32 C118 24 94 42 58 34 C46 32 45 46 38 46 C31 46 32 34 18 33 L0 32 Z"
+              fill="#09090b"
+              stroke="#27272a"
+              strokeWidth="1.2"
+            />
+            {/* Secondary stretching sticky strand above */}
+            <path
+              d="M6 18 C55 8 115 26 175 15 C235 6 295 25 352 14 C372 10 388 14 398 15"
+              fill="none"
+              stroke="#09090b"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            {/* Glossy wet-tar sheen highlights */}
+            <path
+              d="M22 23 C54 19 82 26 112 22 M162 21 C195 17 224 25 256 20 M298 22 C330 18 358 23 386 20"
+              fill="none"
+              stroke="#52525b"
+              strokeOpacity="0.65"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            {/* Hanging sticky tar droplets */}
+            <circle cx="38" cy="52" r="2.6" fill="#09090b" />
+            <circle cx="176" cy="56" r="3" fill="#09090b" />
+            <circle cx="313" cy="53" r="2.4" fill="#09090b" />
+          </svg>
+        </div>
+      )}
+
       {SLIME_ORDER.map((id) => {
         const actor = uiActors[id];
         const lane = DEPTH_LANE[id];
@@ -511,7 +707,9 @@ export function HeroSlimePlayground() {
               willChange: "transform",
               transform: `translate3d(calc(${INITIAL_ACTORS[id].x}vw - 50%), 0, 0)`,
             }}
-            className="absolute flex flex-col items-center"
+            className={`absolute flex flex-col items-center ${
+              phase === "captured" ? "opacity-0 pointer-events-none" : ""
+            }`}
           >
             <AnimatePresence>
               {actor.pop && (
@@ -528,7 +726,7 @@ export function HeroSlimePlayground() {
               )}
             </AnimatePresence>
 
-            <div className="scale-[0.78] origin-bottom sm:scale-100">
+            <div className="relative scale-[0.78] origin-bottom sm:scale-100">
               <SlimeAvatar
                 slimeId={id}
                 size={72}
@@ -536,10 +734,141 @@ export function HeroSlimePlayground() {
                 facing={actor.facing}
                 onPoke={() => handleMeddle(id)}
               />
+              {/* Organic sticky black tar globs & drips wrapping each captured slime */}
+              {isTarred && (
+                <svg
+                  viewBox="0 0 72 72"
+                  className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M11 39 C22 46 34 38 46 43 C53 46 58 41 62 38 L63 48 C56 54 47 50 40 53 C35 55 34 62 30 62 C26 62 27 54 20 52 C14 50 11 48 9 45 Z"
+                    fill="#09090b"
+                    stroke="#27272a"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M14 52 C26 47 40 56 54 50 C58 48 60 52 59 57 C52 63 44 59 36 62 C25 65 18 61 13 57 Z"
+                    fill="#09090b"
+                    stroke="#27272a"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M18 44 Q32 48 48 44"
+                    fill="none"
+                    stroke="#52525b"
+                    strokeOpacity="0.6"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="22" cy="65" r="3" fill="#09090b" />
+                  <circle cx="30" cy="67" r="2" fill="#09090b" />
+                  <circle cx="49" cy="64" r="2.8" fill="#09090b" />
+                </svg>
+              )}
             </div>
           </div>
         );
       })}
+
+      {/* Black peeking from the right edge during roam */}
+      <AnimatePresence>
+        {phase === "roam" && (
+          <motion.button
+            key="black-peeker"
+            type="button"
+            onClick={handleCallBlack}
+            onMouseEnter={() => setBlackHovered(true)}
+            onMouseLeave={() => setBlackHovered(false)}
+            aria-label="Call Black to tie up the slimes in tar"
+            initial={{ x: 40, opacity: 0 }}
+            animate={{
+              x: blackHovered ? 8 : 26,
+              opacity: 1,
+              rotate: blackHovered ? -4 : -10,
+            }}
+            exit={{ x: 48, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            className="group absolute bottom-1 right-0 z-[45] flex cursor-pointer flex-col items-end focus:outline-none"
+          >
+            <AnimatePresence>
+              {blackHovered && (
+                <motion.span
+                  initial={{ opacity: 0, y: 4, scale: 0.85 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 2, scale: 0.9 }}
+                  transition={{ duration: 0.14 }}
+                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-red-400 shadow-[2px_2px_0_#111114] dark:border-red-500/60"
+                >
+                  Call Black?
+                </motion.span>
+              )}
+            </AnimatePresence>
+            <div className="scale-[0.82] origin-bottom-right sm:scale-100">
+              <BlackSlime size={68} pose="peek" />
+            </div>
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* Black actively tying up & dragging the gang off to the right */}
+      {isTarred && (
+        <div
+          ref={blackRef}
+          style={{
+            left: 0,
+            bottom: "4px",
+            zIndex: 48,
+            willChange: "transform",
+            transform: `translate3d(calc(${blackXRef.current}vw - 50%), 0, 0)`,
+          }}
+          className="pointer-events-none absolute flex flex-col items-center"
+        >
+          <span className="mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-red-400 shadow-[2px_2px_0_#111114] dark:border-red-500/60">
+            {phase === "tar_tie" ? "GOTCHA." : "COMING WITH ME."}
+          </span>
+          <div className="scale-[0.82] origin-bottom sm:scale-100">
+            <BlackSlime size={74} pose={phase === "tar_tie" ? "grab" : "drag"} />
+          </div>
+        </div>
+      )}
+
+      {/* Captured state: sticky tar puddle + button to let Moss eat the tar */}
+      <AnimatePresence>
+        {(phase === "captured" || phase === "moss_eating") && (
+          <motion.div
+            key="captured-tar-controls"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.22 }}
+            className="absolute inset-0 z-[46] flex items-center justify-center px-4"
+          >
+            {/* Residual black tar puddle on the right edge (shrinks as Moss eats it!) */}
+            <motion.div
+              aria-hidden="true"
+              animate={
+                phase === "moss_eating"
+                  ? { scale: 0, opacity: 0 }
+                  : { scale: 1, opacity: 0.92 }
+              }
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="pointer-events-none absolute bottom-1 right-4 h-7 w-28 rounded-full bg-[#09090b] shadow-[0_2px_10px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
+            />
+
+            {phase === "captured" && (
+              <button
+                type="button"
+                onClick={handleMossEatTar}
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-white/90 px-4 py-2 font-mono text-xs font-bold text-zinc-900 shadow-md backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-white dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-[#4ef0a8]" />
+                <span>Let Moss eat the tar</span>
+              </button>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
