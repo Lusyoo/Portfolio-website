@@ -21,14 +21,14 @@ const FAREWELL_LINES: Record<SlimeId, string[]> = {
 const SECTION_LINKS = [
   { label: "Experience", href: "#pip" },
   { label: "Projects", href: "#hex" },
-  { label: "Services", href: "#sol" },
   { label: "About", href: "#moss" },
+  { label: "Services", href: "#sol" },
 ];
 
 export function PortfolioFooter({ data }: PortfolioFooterProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [activeSlime, setActiveSlime] = useState<SlimeId>("curious");
-  const [farewell, setFarewell] = useState<string>("Thanks for scrolling all the way down!");
+  const [activeSlime, setActiveSlime] = useState<SlimeId | null>(null);
+  const [farewell, setFarewell] = useState<string | null>(null);
 
   useEffect(() => {
     const contactEl = document.getElementById("contact");
@@ -74,7 +74,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
                     return (
                       <div key={id} className="relative flex flex-col items-center">
                         <AnimatePresence>
-                          {isActive && (
+                          {isActive && farewell && (
                             <motion.div
                               key={`${id}-${farewell}`}
                               initial={{ opacity: 0, y: 4, scale: 0.92 }}

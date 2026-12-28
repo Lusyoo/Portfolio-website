@@ -24,7 +24,7 @@
   },
   "stats": [
     { "label": "Internship", "value": "FlyRank AI", "detail": "Backend AI Engineering Intern" },
-    { "label": "Public Repos", "value": "13", "detail": "TypeScript, Java, JS & C# builds" },
+    { "label": "Latency Cut", "value": "-50%", "detail": "Alumnity app performance optimization" },
     { "label": "ITLympics Java", "value": "2nd", "detail": "PLV Java Competition placer" },
     { "label": "Core Stack", "value": "TS + Java", "detail": "Spring Boot, Angular & React" }
   ],
@@ -59,23 +59,23 @@
       "id": "alumnity",
       "title": "Alumnity",
       "year": "2026",
-      "role": "Full-Stack Developer",
+      "role": "Backend, Schema & Performance (Team Project)",
       "techStack": ["Ionic 8", "Angular 19", "Capacitor 7", "Supabase", "PostgreSQL 17", "IndexedDB"],
       "liveUrl": "https://github.com/dustinesamrjayme/Alumnity",
       "repoUrl": "https://github.com/dustinesamrjayme/Alumnity",
       "metrics": [
-        { "label": "Role Shells", "value": "3" },
+        { "label": "Latency Cut", "value": "-50%" },
         { "label": "Offline Sync", "value": "IndexedDB" },
         { "label": "Seed Scale", "value": "10k regs" }
       ],
-      "architectureNotes": "Cross-platform Web & Android app built on Ionic 8, Angular 19 standalone components, and Capacitor 7, backed by Supabase PostgreSQL 17 with Row Level Security (RLS), custom access-token hooks, PL/pgSQL audit triggers, and a dedicated star-schema analytics layer (dim_date, dim_event, dim_user, fact_registration). Volunteers cache attendee lists in IndexedDB for offline QR check-ins and sync once back online.",
+      "architectureNotes": "My work: cut app latency by 50%, refactored the PostgreSQL schema and migrations, built the automated Supabase pg_dump backup workflow, added admin alumni population growth analytics, and fixed mobile volunteer check-in layouts.",
       "tradeoffs": "Used IndexedDB queueing on the client paired with an abstract repository pattern (Supabase + Mock mode) so door check-ins never stall on flaky venue Wi-Fi, accepting eventual consistency on volunteer sync in exchange for zero-downtime check-in speed.",
       "roiSummary": "Streamlines the entire PLV alumni event lifecycle, from one-tap registration and QR ticket downloads to offline door scanning, fee tracking, and KPI analytics dashboards.",
       "plainEnglishStory": "An event app for university alumni: sign up once, get a QR ticket on your phone, scan in at the door even without Wi-Fi, and let organizers track attendance live.",
       "variants": {
         "recruiter": {
           "badge": "Ionic 8 · Angular 19 · Supabase",
-          "headline": "Full-stack web & Android alumni event and QR check-in platform",
+          "headline": "My role: cut app latency by 50%, built PostgreSQL migrations, automated DB backups, and alumni growth analytics.",
           "summary": "Built role-guarded Alumni, Volunteer, and Admin workspaces with offline IndexedDB QR check-in sync, PostgreSQL RLS, and star-schema BI analytics.",
           "highlights": [
             "3 role-guarded shells (/tabs, /volunteer, /admin) with QR generation & MLKit scanning",
@@ -118,7 +118,7 @@
       "id": "kitafix",
       "title": "KitaFix",
       "year": "2026",
-      "role": "Module Developer",
+      "role": "Frontend & Module Integration (4-Team Project)",
       "techStack": ["Ionic", "Angular", "TypeScript", "Supabase", "Vitest", "GitHub Actions"],
       "liveUrl": "https://rn22345.github.io/KitaFix_IonicPort/",
       "repoUrl": "https://github.com/Lusyoo/KitaFix_IonicPort",
@@ -127,14 +127,14 @@
         { "label": "Testing", "value": "Vitest" },
         { "label": "Demo", "value": "Live" }
       ],
-      "architectureNotes": "Multi-team Ionic + Angular standalone monorepo integrating four independent domain libraries (Identity, Booking, Repair Ops, Insights) against a shared Supabase backend. Enforces strict module boundaries via barrel exports, generated database type contracts, numbered SQL migrations with per-table RLS, and automated CI/release workflows.",
+      "architectureNotes": "My work: contributed to the Ionic + Angular standalone port in a 4-team monorepo (Identity, Booking, Repair Ops, Insights), integrating generated Supabase TypeScript contracts, per-table RLS migrations, and shared repository interfaces.",
       "tradeoffs": "Enforced cross-module communication strictly through the database and generated shared types rather than direct component imports, adding upfront contract discipline to prevent merge conflicts across four parallel teams.",
       "roiSummary": "Unifies customer booking, repair tracking, staff operations, and shop insights into a single maintainable cross-platform repair-shop application.",
       "plainEnglishStory": "A shared repair-shop app where four student teams each built their own piece (accounts, booking, repair tracking, and feedback), snapping together like Lego bricks.",
       "variants": {
         "recruiter": {
           "badge": "Ionic · Angular · Multi-Team CI",
-          "headline": "Modular multi-team repair-shop platform with strict DB contracts",
+          "headline": "My role: built and integrated Ionic + Angular views against shared Supabase TypeScript contracts across a 4-team monorepo.",
           "summary": "Collaborated in a 4-team Ionic + Angular + Supabase monorepo with generated TypeScript contracts, RLS migrations, Vitest unit tests, and automated CI.",
           "highlights": [
             "Clean modular library boundaries with generated Supabase TypeScript contracts",
@@ -177,7 +177,7 @@
       "id": "scholarch",
       "title": "Scholarch",
       "year": "2026",
-      "role": "Full-Stack Developer",
+      "role": "API Integration & Frontend Fixes (Team Project)",
       "techStack": ["Node.js", "Express 5", "MongoDB", "Mongoose", "JWT", "JavaScript"],
       "liveUrl": "https://github.com/cjhay01/scholarch",
       "repoUrl": "https://github.com/cjhay01/scholarch",
@@ -186,14 +186,14 @@
         { "label": "Database", "value": "MongoDB" },
         { "label": "Auth", "value": "JWT + BCrypt" }
       ],
-      "architectureNotes": "Full-stack client/server web application using Express 5 and MongoDB (Mongoose) for managing academic research proposals and user accounts. Features JWT authentication with BCrypt password hashing, Multer file/stream uploads, CSV bulk data parsing, and dedicated REST routes for auth, proposals, users, and dashboard counts.",
+      "architectureNotes": "My work: built the admin and archive API integrations, updated the faculty proposal creation flow, fixed pending-state persistence bugs during submission, and resolved user profile state issues.",
       "tradeoffs": "Separated the project into decoupled client and Express REST server directories with Mongoose schemas, keeping API endpoints clean and testable while supporting flexible document fields for research proposals.",
       "roiSummary": "Centralizes academic proposal submissions, user management, and bulk CSV imports into one searchable, authenticated web portal.",
       "plainEnglishStory": "A clean web hub where students and faculty can submit, organize, and manage research proposals without digging through scattered email threads.",
       "variants": {
         "recruiter": {
           "badge": "Node.js · Express 5 · MongoDB",
-          "headline": "Full-stack academic proposal & user management web app",
+          "headline": "My role: wired admin and archive API calls, built faculty proposal creation updates, and fixed pending-state persistence.",
           "summary": "Built an Express 5 + MongoDB REST backend and JavaScript client featuring JWT/BCrypt auth, proposal CRUD, file uploads, and CSV bulk parsing.",
           "highlights": [
             "Modular Express MVC structure (controllers, models, middleware, routes)",
@@ -236,7 +236,7 @@
       "id": "urlshorty",
       "title": "UrlShorty",
       "year": "2026",
-      "role": "Backend Developer",
+      "role": "Solo Backend Developer",
       "techStack": ["Java 21", "Spring Boot 4", "Spring Data JPA", "H2 / PostgreSQL", "Maven"],
       "liveUrl": "https://github.com/Lusyoo/UrlShorty",
       "repoUrl": "https://github.com/Lusyoo/UrlShorty",
@@ -245,14 +245,14 @@
         { "label": "Runtime", "value": "Java 21" },
         { "label": "Framework", "value": "Spring 4" }
       ],
-      "architectureNotes": "Clean layered Spring Boot 4 architecture separating controller, service, repository, entity, DTO, custom exception, and global advice handlers. Validates incoming URLs with Jakarta Bean Validation, detects duplicates to avoid redundant rows, and resolves short-code collisions cleanly.",
+      "architectureNotes": "My work (solo build): designed the layered Spring Boot 4 API (controller, service, repository, entity, DTO, global advice), Jakarta Bean Validation, duplicate URL detection, and short-code collision handling.",
       "tradeoffs": "Used H2 in-memory storage for zero-setup local development and rapid testing via Spring Data JPA, keeping the repository layer cleanly portable to PostgreSQL for production deployment.",
       "roiSummary": "Provides a clean, predictable REST API for converting unwieldy links into 8-character short codes with automatic duplicate handling and clear HTTP status semantics.",
       "plainEnglishStory": "Hand it a super long web link and it hands back a neat 8-character shortcut, making sure no two links collide and remembering links it has already shortened.",
       "variants": {
         "recruiter": {
           "badge": "Java 21 · Spring Boot 4",
-          "headline": "Lightweight URL shortener REST API built with Java 21 & Spring Boot",
+          "headline": "Solo build: layered Java 21 & Spring Boot 4 URL shortener API with validation, duplicate detection, and collision handling.",
           "summary": "Engineered a layered REST API with Jakarta validation, duplicate detection, collision handling, and centralized exception advice.",
           "highlights": [
             "Clean controller → service → repository architecture with typed DTOs",
@@ -300,12 +300,12 @@
       "period": "Sep 2026 - Nov 2026",
       "location": "Remote · Valenzuela, Philippines",
       "impactBullets": [
-        "Worked on backend AI services and REST APIs for FlyRank's organic growth platform.",
-        "Collaborated remotely with the team using TypeScript, PostgreSQL, and Git."
+        "Built and shipped TypeScript REST API endpoints and PostgreSQL queries powering FlyRank's organic growth automation workflows.",
+        "Integrated backend AI processing tasks with the remote engineering team, keeping endpoints reliable through structured validation and Git PR reviews."
       ],
       "techUsed": ["TypeScript", "REST APIs", "PostgreSQL", "Git"],
-      "clientOutcome": "Contributed to backend AI automation powering FlyRank's organic growth workflows.",
-      "storyNote": "My first industry internship: hands-on backend AI engineering with a real remote team."
+      "clientOutcome": "Shipped backend AI automation powering FlyRank's organic growth workflows.",
+      "storyNote": "My first industry internship: shipping real backend AI endpoints with a remote team."
     },
     {
       "id": "edu-plv",
@@ -314,8 +314,8 @@
       "period": "2024 - Present",
       "location": "Valenzuela City, Philippines",
       "impactBullets": [
-        "2nd Place in the PLV ITLympics Java Competition.",
-        "Built projects across Spring Boot, Angular/Ionic, Express/MongoDB, and C#/.NET."
+        "Placed 2nd in the PLV ITLympics Java Competition.",
+        "Cut Alumnity's app latency by 50% and shipped full-stack team apps across Spring Boot, Angular/Ionic, and Express/MongoDB."
       ],
       "techUsed": ["Java", "Spring Boot", "C#", "MySQL", "TypeScript", "Next.js"],
       "clientOutcome": "Building strong software engineering fundamentals through hands-on projects.",

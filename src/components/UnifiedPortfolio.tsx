@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import type { PortfolioData, PortfolioProject } from "@/types/portfolio";
 import { SlimeCouncilBar } from "@/components/slimes/SlimeCouncilBar";
 import { PortfolioFooter } from "@/components/PortfolioFooter";
-import { SlimeLoader } from "@/components/SlimeLoader";
+// import { SlimeLoader } from "@/components/SlimeLoader";
 import { SectionSlimeBubble } from "@/components/ScrollSlimeDialogue";
 import { HobbyIcon, HOBBY_BADGE_STYLES } from "@/components/icons/HobbyIcons";
 import { HeroSlimePlayground } from "@/components/HeroSlimePlayground";
@@ -28,9 +28,9 @@ interface UnifiedPortfolioProps {
 
 const PREP_STAT_LINES: Record<string, string> = {
   Internship:
-    "James's first industry internship, working on backend AI services remotely.",
-  "Public Repos":
-    "13 public repos on GitHub covering TypeScript, Java, JS, and C#.",
+    "James's first industry internship, shipping backend AI endpoints remotely.",
+  "Latency Cut":
+    "Cut Alumnity's app latency by 50% through query and schema optimization.",
   "ITLympics Java":
     "Placed 2nd in PLV's ITLympics Java programming competition!",
   "Core Stack":
@@ -123,7 +123,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
       id="top"
       className="min-h-screen bg-[#faf9f6] text-zinc-900 transition-colors duration-300 dark:bg-[#141416] dark:text-zinc-100"
     >
-      <SlimeLoader />
+      {/* <SlimeLoader /> */}
       <SlimeCouncilBar ownerName={data.owner.name} />
 
       <main className="mx-auto max-w-5xl space-y-28 px-6 pb-28 pt-6 sm:space-y-36 sm:px-8 sm:pb-32 lg:space-y-44 lg:px-10 lg:pb-36 lg:pt-8">
@@ -146,8 +146,9 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
               </div>
 
               <p className="max-w-xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-                BSIT junior and former Backend AI Intern at FlyRank AI. I enjoy
-                turning ideas into working web, mobile, and game projects.
+                BSIT junior and former Backend AI Engineering Intern at FlyRank
+                AI. Open to software engineering internships and junior
+                developer roles.
               </p>
 
               <div className="flex items-center gap-3 pt-2 sm:gap-5">
@@ -199,13 +200,13 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         </section>
 
         {/* ============================================================
-            SECTION 1: PIP (Pink) — Quick Stats & Experience
+            SECTION 1: EXPERIENCE
            ============================================================ */}
         <section id="pip" className="scroll-mt-24 space-y-9 sm:space-y-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-400">
-                Prep · HR &amp; Experience
+                Experience
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
                 Track Record
@@ -305,13 +306,13 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         </section>
 
         {/* ============================================================
-            SECTION 2: HEX (Indigo) — Unified Projects (2x2 + Drawer) & Stack
+            SECTION 2: PROJECTS
            ============================================================ */}
         <section id="hex" className="scroll-mt-24 space-y-9 sm:space-y-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4b6cb7] dark:text-[#7aa2f7]">
-                Hex · Tech &amp; Projects
+                Projects
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
                 Selected Work
@@ -582,73 +583,13 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         </section>
 
         {/* ============================================================
-            SECTION 3: SOL (White) — Minimalist Services
-           ============================================================ */}
-        <section id="sol" className="scroll-mt-24 space-y-9 sm:space-y-10">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                Sol · Systems &amp; Client Focus
-              </p>
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
-                How I Can Help
-              </h2>
-            </div>
-            <SectionSlimeBubble
-              slimeId="client"
-              line="Straightforward scope, clear timelines, clean handoff."
-              activeLine={solHoverLine}
-            />
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {data.services.map((service) => {
-              const line = SOL_SERVICE_LINES[service.id] ?? service.idealFor;
-              return (
-                <div
-                  key={service.id}
-                  onMouseEnter={() => setSolHoverLine(line)}
-                  onMouseLeave={() => setSolHoverLine(null)}
-                  onClick={() =>
-                    setSolHoverLine((prev) => (prev === line ? null : line))
-                  }
-                  className="flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30 sm:p-7"
-                >
-                <div className="space-y-3">
-                  <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                    {service.timeline}
-                  </span>
-                  <h3 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {service.idealFor}
-                  </p>
-                </div>
-
-                <a
-                  href={`mailto:${data.owner.email}?subject=${encodeURIComponent(
-                    service.title
-                  )}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:underline dark:text-white"
-                >
-                  Inquire <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ============================================================
-            SECTION 4: MOSS (Emerald) — Compact Off-the-Clock Strip
+            SECTION 3: ABOUT
            ============================================================ */}
         <section id="moss" className="scroll-mt-24 space-y-9 sm:space-y-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
-                Moss · Casual Side
+                About
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
                 Outside of Code
@@ -674,29 +615,89 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                   }
                   className="flex cursor-pointer items-start gap-4 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:border-emerald-400/50 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-emerald-400/40 sm:cursor-default sm:p-7"
                 >
-                <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
-                    HOBBY_BADGE_STYLES[index % HOBBY_BADGE_STYLES.length]
-                  }`}
-                >
-                  <HobbyIcon index={index} className="h-5 w-5" />
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
+                      HOBBY_BADGE_STYLES[index % HOBBY_BADGE_STYLES.length]
+                    }`}
+                  >
+                    <HobbyIcon index={index} className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-bold tracking-tight text-zinc-950 dark:text-white">
+                      {hobby.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {hobby.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-1.5">
-                  <h3 className="text-base font-bold tracking-tight text-zinc-950 dark:text-white">
-                    {hobby.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {hobby.description}
-                  </p>
-                </div>
-              </div>
               );
             })}
           </div>
         </section>
 
         {/* ============================================================
-            CLOSING CTA — "Act normal, we got a client!" Slime Lineup
+            SECTION 4: SERVICES (Secondary, below hiring sections)
+           ============================================================ */}
+        <section id="sol" className="scroll-mt-24 space-y-9 sm:space-y-10">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                Services · Select Freelance
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
+                Also Available For
+              </h2>
+            </div>
+            <SectionSlimeBubble
+              slimeId="client"
+              line="Straightforward scope, clear timelines, clean handoff."
+              activeLine={solHoverLine}
+            />
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {data.services.map((service) => {
+              const line = SOL_SERVICE_LINES[service.id] ?? service.idealFor;
+              return (
+                <div
+                  key={service.id}
+                  onMouseEnter={() => setSolHoverLine(line)}
+                  onMouseLeave={() => setSolHoverLine(null)}
+                  onClick={() =>
+                    setSolHoverLine((prev) => (prev === line ? null : line))
+                  }
+                  className="flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30 sm:p-7"
+                >
+                  <div className="space-y-3">
+                    <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+                      {service.timeline}
+                    </span>
+                    <h3 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {service.idealFor}
+                    </p>
+                  </div>
+
+                  <a
+                    href={`mailto:${data.owner.email}?subject=${encodeURIComponent(
+                      service.title
+                    )}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:underline dark:text-white"
+                  >
+                    Inquire <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ============================================================
+            CLOSING CTA — Lead with roles & internships
            ============================================================ */}
         <section
           id="contact"
@@ -708,10 +709,10 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                 Contact
               </p>
               <h2 className="text-2xl font-bold leading-tight tracking-tight text-zinc-950 dark:text-white sm:text-3xl lg:text-4xl">
-                Got a project, role, or idea?
+                Hiring for a developer role or internship?
               </h2>
               <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Drop me an email. I usually reply within a day.
+                Open to software engineering internships, junior roles, and select builds. Drop me an email.
               </p>
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
