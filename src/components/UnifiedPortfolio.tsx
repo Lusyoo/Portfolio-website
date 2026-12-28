@@ -55,6 +55,13 @@ const HEX_PROJECT_LINES: Record<string, string> = {
     "UrlShorty: Java 21 + Spring Boot 4 REST API with duplicate checks and clean error handling.",
 };
 
+const PROJECT_IMAGES: Record<string, string> = {
+  alumnity: "/images/projects/alumnity.svg",
+  kitafix: "/images/projects/kitafix.svg",
+  scholarch: "/images/projects/scholarch.svg",
+  urlshorty: "/images/projects/urlshorty.svg",
+};
+
 const SOL_SERVICE_LINES: Record<string, string> = {
   "srv-web":
     "A fast, responsive website for your business so customers can find and contact you easily.",
@@ -336,42 +343,57 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                           setActiveProject(currentProj);
                         }
                       }}
-                      className="cursor-pointer space-y-5 p-6"
+                      className="cursor-pointer"
                     >
-                      {/* Top Meta */}
-                      <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
-                          {currentProj.variants.engineer.badge}
-                        </span>
-                        <span className="shrink-0 text-zinc-400 dark:text-zinc-500">
-                          0{mobileProjectIdx + 1} / 0{data.projects.length}
-                        </span>
-                      </div>
+                      {/* Project Preview Image */}
+                      {PROJECT_IMAGES[currentProj.id] && (
+                        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 bg-[#141416] dark:border-white/10">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={PROJECT_IMAGES[currentProj.id]}
+                            alt={`${currentProj.title} preview`}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
 
-                      {/* Title + Concise Headline */}
-                      <div className="space-y-2">
-                        <h3 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
-                          {currentProj.title}
-                        </h3>
-                        <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                          {currentProj.variants.recruiter.headline}
-                        </p>
-                      </div>
+                      <div className="space-y-5 p-6">
+                        {/* Top Meta */}
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                          <span className="font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
+                            {currentProj.variants.engineer.badge}
+                          </span>
+                          <span className="shrink-0 text-zinc-400 dark:text-zinc-500">
+                            0{mobileProjectIdx + 1} / 0{data.projects.length}
+                          </span>
+                        </div>
 
-                      {/* Minimal Action Row */}
-                      <div className="flex items-center justify-between pt-2 text-xs font-semibold">
-                        <span className="inline-flex items-center gap-1 text-[#4b6cb7] dark:text-[#7aa2f7]">
-                          Walkthrough <ArrowRight className="h-3.5 w-3.5" />
-                        </span>
-                        <a
-                          href={currentProj.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                        >
-                          Repo <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
+                        {/* Title + Concise Headline */}
+                        <div className="space-y-2">
+                          <h3 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                            {currentProj.title}
+                          </h3>
+                          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            {currentProj.variants.recruiter.headline}
+                          </p>
+                        </div>
+
+                        {/* Minimal Action Row */}
+                        <div className="flex items-center justify-between pt-2 text-xs font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[#4b6cb7] dark:text-[#7aa2f7]">
+                            Walkthrough <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                          <a
+                            href={currentProj.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                          >
+                            Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
                       </div>
                     </motion.div>
                   </AnimatePresence>
@@ -442,44 +464,59 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                     setActiveProject(project);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#4b6cb7]/60 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-[#7aa2f7]/55 sm:p-7"
+                className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-50/40 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#4b6cb7]/60 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-[#7aa2f7]/55"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
-                    <span className="font-mono font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
-                      {project.variants.engineer.badge}
-                    </span>
-                    <span>{project.year}</span>
+                {/* Project Preview Image */}
+                {PROJECT_IMAGES[project.id] && (
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 bg-[#141416] dark:border-white/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={PROJECT_IMAGES[project.id]}
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
+                      <span className="font-mono font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
+                        {project.variants.engineer.badge}
+                      </span>
+                      <span>{project.year}</span>
+                    </div>
+
+                    <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {project.variants.recruiter.headline}
+                    </p>
                   </div>
 
-                  <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {project.variants.recruiter.headline}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/70 pt-4 dark:border-white/10">
-                  <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                    {project.techStack.slice(0, 3).join(" · ")}
-                  </span>
-
-                  <div className="flex items-center gap-3 text-xs font-semibold">
-                    <span className="text-[#4b6cb7] transition group-hover:translate-x-0.5 dark:text-[#7aa2f7]">
-                      Details →
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200/70 pt-4 dark:border-white/10">
+                    <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                      {project.techStack.slice(0, 3).join(" · ")}
                     </span>
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-0.5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                      aria-label={`View ${project.title} repository`}
-                    >
-                      Repo <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+
+                    <div className="flex items-center gap-3 text-xs font-semibold">
+                      <span className="text-[#4b6cb7] transition group-hover:translate-x-0.5 dark:text-[#7aa2f7]">
+                        Details →
+                      </span>
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-0.5 text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
+                        aria-label={`View ${project.title} repository`}
+                      >
+                        Repo <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
