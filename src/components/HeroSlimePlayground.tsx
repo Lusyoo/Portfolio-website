@@ -8,7 +8,32 @@ import { playBlackVoice, playSlimeVoice } from "@/lib/slimeVoice";
 import { SlimeAvatar, type SlimeAction } from "@/components/slimes/SlimeAvatar";
 import { BlackSlime } from "@/components/slimes/BlackSlime";
 
-type PlaygroundPhase = "roam" | "tar_tie" | "dragging" | "captured" | "moss_eating";
+type PlaygroundPhase =
+  | "roam"
+  | "clash"
+  | "tar_tie"
+  | "dragging"
+  | "captured"
+  | "moss_eating";
+
+const SLIME_POWER_COLORS: Record<SlimeId, string> = {
+  recruiter: "#ff74b8",
+  engineer: "#7aa2f7",
+  client: "#f8fafc",
+  curious: "#4ef0a8",
+};
+
+// Precomputed deterministic comic burst particles (zero Math.random during render)
+const CLASH_PARTICLES = [
+  { dx: -38, dy: -26, size: 7, color: "#ff74b8", delay: 0 },
+  { dx: -18, dy: -36, size: 6, color: "#7aa2f7", delay: 0.06 },
+  { dx: 12, dy: -32, size: 8, color: "#09090b", delay: 0.03 },
+  { dx: 34, dy: -20, size: 6, color: "#4ef0a8", delay: 0.09 },
+  { dx: -44, dy: 6, size: 5, color: "#f8fafc", delay: 0.05 },
+  { dx: 26, dy: 12, size: 7, color: "#d97706", delay: 0.08 },
+  { dx: -10, dy: -18, size: 9, color: "#09090b", delay: 0.02 },
+  { dx: 42, dy: -8, size: 6, color: "#09090b", delay: 0.07 },
+];
 
 interface ActorState {
   id: SlimeId;
@@ -190,10 +215,31 @@ export function HeroSlimePlayground() {
         curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
       };
 
-      // Handle Black tar-capture & Moss-eating scripted phases
+      // Handle Black clash, symbiote web tie-up, drag & Moss-eating scripted phases
+      if (currentPhase === "clash") {
+        phaseTimerRef.current -= dt;
+        // Black glides smoothly into menacing position at x=87%
+        blackXRef.current += (87 - blackXRef.current) * Math.min(1, dt * 7);
+        applyPositions();
+        if (phaseTimerRef.current <= 0) {
+          phaseRef.current = "tar_tie";
+          phaseTimerRef.current = 1.05;
+          setPhase("tar_tie");
+          playBlackVoice(2);
+          setUiActors({
+            recruiter: { action: "stumble", facing: 1, pop: "MY SHIELD!!" },
+            engineer: { action: "mad", facing: 1, pop: "TOO STRONG!!" },
+            client: { action: "stumble", facing: 1, pop: "OVERWHELMED!!" },
+            curious: { action: "play", facing: 1, pop: "OOOOH STICKY!!" },
+          });
+        }
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
       if (currentPhase === "tar_tie") {
         phaseTimerRef.current -= dt;
-        // Pull Black smoothly to x=88%
         blackXRef.current += (88 - blackXRef.current) * Math.min(1, dt * 8);
         if (phaseTimerRef.current <= 0) {
           phaseRef.current = "dragging";
@@ -566,29 +612,30 @@ export function HeroSlimePlayground() {
   const handleCallBlack = () => {
     if (phaseRef.current !== "roam") return;
     playBlackVoice(2);
+    playSlimeVoice("engineer", 2, "soft");
     setBlackHovered(false);
 
-    // Pull any off-screen slimes onto the visible stage so all 4 visibly get tied up
-    const slots = [16, 34, 52, 68];
+    // Line the 4 slimes up cleanly on the left/center so they visibly fight back together
+    const slots = [14, 30, 46, 62];
     SLIME_ORDER.forEach((id, i) => {
       const a = actorsRef.current[id];
-      if (a.x < 8 || a.x > 76) a.x = slots[i];
+      a.x = slots[i];
       a.vx = 0;
       a.targetId = null;
       a.facing = 1;
-      a.action = id === "curious" ? "play" : id === "engineer" ? "mad" : "stumble";
+      a.action = id === "engineer" ? "mad" : "cheer";
     });
 
     blackXRef.current = 98;
     phaseTimerRef.current = 1.15;
-    phaseRef.current = "tar_tie";
-    setPhase("tar_tie");
+    phaseRef.current = "clash";
+    setPhase("clash");
 
     setUiActors({
-      recruiter: { action: "stumble", facing: 1, pop: "MY HAIR!!" },
-      engineer: { action: "mad", facing: 1, pop: "NOT THE TAR!!" },
-      client: { action: "stumble", facing: 1, pop: "UNSCHEDULED!!" },
-      curious: { action: "play", facing: 1, pop: "OOOOH STICKY!!" },
+      recruiter: { action: "cheer", facing: 1, pop: "PINK SHIELD!!" },
+      engineer: { action: "mad", facing: 1, pop: "FIREWALL UP!!" },
+      client: { action: "cheer", facing: 1, pop: "HOLD THE LINE!!" },
+      curious: { action: "play", facing: 1, pop: "JELLY BLAST!!" },
     });
   };
 
@@ -640,54 +687,196 @@ export function HeroSlimePlayground() {
   };
 
   const isTarred = phase === "tar_tie" || phase === "dragging";
+  const isBattle = phase === "clash" || isTarred;
 
   return (
-    <div
+    <motion.div
       ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
+      animate={
+        phase === "tar_tie"
+          ? { x: [0, -5, 5, -3, 3, 0], y: [0, 2, -2, 1, 0] }
+          : { x: 0, y: 0 }
+      }
+      transition={{ duration: 0.36 }}
       className="relative left-1/2 isolate z-0 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
     >
-      {/* Organic gooey sticky black tar tendrils connecting Black to all tied-up slimes */}
+      {/* CLASH PHASE: Slimes fire sticky colored defense beams while Black's dark tendrils surge in */}
+      <AnimatePresence>
+        {phase === "clash" && (
+          <motion.div
+            key="clash-fx"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[43]"
+          >
+            {/* 4 Colored Sticky Defense Streams shooting right toward Black */}
+            <svg
+              viewBox="0 0 1000 120"
+              preserveAspectRatio="none"
+              className="h-full w-full overflow-visible"
+            >
+              {/* Pink ribbon beam from Prep */}
+              <path
+                d="M150 74 Q320 52 520 68 T730 62"
+                fill="none"
+                stroke="#ff74b8"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeOpacity="0.85"
+              />
+              {/* Electric blue sticky arc from Hex */}
+              <path
+                d="M310 70 L410 56 L470 76 L570 58 L730 64"
+                fill="none"
+                stroke="#7aa2f7"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeOpacity="0.9"
+              />
+              {/* White barrier wave from Sol */}
+              <path
+                d="M470 74 Q580 58 730 66"
+                fill="none"
+                stroke="#f8fafc"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeOpacity="0.85"
+              />
+              {/* Emerald jelly blast from Moss */}
+              <path
+                d="M625 76 Q680 50 735 66"
+                fill="none"
+                stroke="#4ef0a8"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeOpacity="0.9"
+              />
+              {/* Black's massive surging Venom tendrils overpowering from the right */}
+              <path
+                d="M875 62 C825 32 785 78 730 62 C780 46 820 88 875 68 Z"
+                fill="#050507"
+                stroke="#27272a"
+                strokeWidth="2"
+              />
+              <path
+                d="M875 56 Q805 20 715 58 M875 72 Q800 102 715 70"
+                fill="none"
+                stroke="#050507"
+                strokeWidth="10"
+                strokeLinecap="round"
+              />
+              <path
+                d="M862 56 Q802 32 735 58"
+                fill="none"
+                stroke="#d97706"
+                strokeOpacity="0.8"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Comic Impact Burst + Flying Colored & Tar Sparks at the clash point (~73vw) */}
+            <div className="absolute left-[73vw] top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <motion.span
+                initial={{ scale: 0.4, rotate: -14 }}
+                animate={{ scale: [0.9, 1.18, 1], rotate: [-10, 6, -6] }}
+                transition={{ duration: 0.45, repeat: Infinity, repeatType: "reverse" }}
+                className="inline-block rounded-lg border-2 border-zinc-950 bg-amber-300 px-2 py-0.5 font-mono text-[11px] font-black tracking-tight text-zinc-950 shadow-[2px_2px_0_#09090b]"
+              >
+                CRACK!!
+              </motion.span>
+              {CLASH_PARTICLES.map((p, idx) => (
+                <motion.span
+                  key={idx}
+                  initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                  animate={{ x: p.dx, y: p.dy, scale: 0.2, opacity: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: p.delay,
+                    repeat: Infinity,
+                    ease: "easeOut",
+                  }}
+                  style={{
+                    width: p.size,
+                    height: p.size,
+                    backgroundColor: p.color,
+                  }}
+                  className="absolute left-1/2 top-1/2 rounded-full border border-zinc-950/60"
+                />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* TAR_TIE & DRAGGING: Thick Venom Symbiote Tendrils (#1) + Web Net Sack (#3) */}
       {isTarred && (
         <div
           ref={tarRopeRef}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-[8px] z-[42] h-14 overflow-visible"
+          className="pointer-events-none absolute bottom-[4px] z-[42] h-20 overflow-visible"
         >
           <svg
-            viewBox="0 0 400 56"
+            viewBox="0 0 420 80"
             preserveAspectRatio="none"
-            className="h-full w-full overflow-visible drop-shadow-[0_3px_6px_rgba(0,0,0,0.65)]"
+            className="h-full w-full overflow-visible drop-shadow-[0_4px_8px_rgba(0,0,0,0.75)]"
           >
-            {/* Primary thick wavy tar strand with gooey drips */}
+            {/* Semi-opaque thick Venom web sack enveloping the caught bundle (#3) */}
             <path
-              d="M0 24 C35 16 62 34 105 22 C145 10 175 34 218 22 C262 11 295 33 340 21 C368 14 384 22 400 20 L400 31 C376 34 358 27 334 34 C322 38 320 48 313 48 C306 48 307 37 294 34 C258 26 232 41 196 34 C186 32 184 52 176 52 C169 52 170 35 156 32 C118 24 94 42 58 34 C46 32 45 46 38 46 C31 46 32 34 18 33 L0 32 Z"
-              fill="#09090b"
+              d="M420 38 C360 12 160 6 12 28 C-4 36 -4 62 18 70 C140 84 340 68 420 44 Z"
+              fill="#050507"
+              fillOpacity="0.28"
+              stroke="#050507"
+              strokeWidth="6"
+              strokeLinejoin="round"
+            />
+            {/* Thick branching Venom symbiote main tendrils (#1) */}
+            <path
+              d="M0 36 C42 20 74 52 122 34 C168 18 205 52 256 34 C306 18 345 48 420 34 L420 48 C362 56 322 38 278 52 C264 56 262 72 254 72 C246 72 246 54 232 50 C190 40 162 60 122 50 C108 46 106 74 98 74 C90 74 90 52 72 48 C42 42 24 52 0 48 Z"
+              fill="#050507"
               stroke="#27272a"
               strokeWidth="1.2"
             />
-            {/* Secondary stretching sticky strand above */}
+            {/* Criss-cross thick sticky Venom webbing strands */}
             <path
-              d="M6 18 C55 8 115 26 175 15 C235 6 295 25 352 14 C372 10 388 14 398 15"
+              d="M416 38 L22 32 M416 42 L28 62 M340 18 Q316 48 334 70 M240 16 Q218 46 236 72 M140 18 Q122 46 138 72 M64 24 Q52 48 64 68"
               fill="none"
-              stroke="#09090b"
-              strokeWidth="4.5"
+              stroke="#050507"
+              strokeWidth="5"
               strokeLinecap="round"
             />
-            {/* Glossy wet-tar sheen highlights */}
+            {/* Glossy dark-amber symbiote specular veins */}
             <path
-              d="M22 23 C54 19 82 26 112 22 M162 21 C195 17 224 25 256 20 M298 22 C330 18 358 23 386 20"
+              d="M396 36 C336 22 276 42 216 30 M190 32 C136 20 82 40 24 32 M368 54 C290 68 180 72 60 64"
               fill="none"
-              stroke="#52525b"
-              strokeOpacity="0.65"
-              strokeWidth="1.6"
+              stroke="#d97706"
+              strokeOpacity="0.72"
+              strokeWidth="2"
               strokeLinecap="round"
             />
-            {/* Hanging sticky tar droplets */}
-            <circle cx="38" cy="52" r="2.6" fill="#09090b" />
-            <circle cx="176" cy="56" r="3" fill="#09090b" />
-            <circle cx="313" cy="53" r="2.4" fill="#09090b" />
+            {/* Hanging tar droplets */}
+            <circle cx="98" cy="78" r="3.2" fill="#050507" />
+            <circle cx="254" cy="77" r="3" fill="#050507" />
+            <circle cx="348" cy="72" r="2.6" fill="#050507" />
           </svg>
+
+          {/* Comic SFX Snap Burst on initial capture */}
+          {phase === "tar_tie" && (
+            <motion.div
+              initial={{ scale: 0.3, opacity: 0, rotate: -12 }}
+              animate={{ scale: [1.2, 1], opacity: 1, rotate: -6 }}
+              className="absolute left-1/2 -top-3 -translate-x-1/2"
+            >
+              <span className="inline-block rounded-lg border-2 border-zinc-950 bg-amber-600 px-2.5 py-0.5 font-mono text-[11px] font-black tracking-tight text-white shadow-[2px_2px_0_#09090b]">
+                SCHLORK!!
+              </span>
+            </motion.div>
+          )}
         </div>
       )}
 
@@ -727,6 +916,20 @@ export function HeroSlimePlayground() {
             </AnimatePresence>
 
             <div className="relative scale-[0.78] origin-bottom sm:scale-100">
+              {/* Colored sticky power aura when fighting back in clash phase */}
+              {phase === "clash" && (
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ scale: [0.95, 1.16, 0.95], opacity: [0.55, 0.9, 0.55] }}
+                  transition={{ duration: 0.4, repeat: Infinity }}
+                  style={{
+                    boxShadow: `0 0 18px ${SLIME_POWER_COLORS[id]}`,
+                    borderColor: SLIME_POWER_COLORS[id],
+                  }}
+                  className="pointer-events-none absolute inset-1 rounded-full border-2"
+                />
+              )}
+
               <SlimeAvatar
                 slimeId={id}
                 size={72}
@@ -734,7 +937,8 @@ export function HeroSlimePlayground() {
                 facing={actor.facing}
                 onPoke={() => handleMeddle(id)}
               />
-              {/* Organic sticky black tar globs & drips wrapping each captured slime */}
+
+              {/* Heavy Venom sticky tar cocoon wrapping each captured slime */}
               {isTarred && (
                 <svg
                   viewBox="0 0 72 72"
@@ -742,28 +946,28 @@ export function HeroSlimePlayground() {
                   aria-hidden="true"
                 >
                   <path
-                    d="M11 39 C22 46 34 38 46 43 C53 46 58 41 62 38 L63 48 C56 54 47 50 40 53 C35 55 34 62 30 62 C26 62 27 54 20 52 C14 50 11 48 9 45 Z"
-                    fill="#09090b"
+                    d="M8 36 C20 44 34 34 48 40 C55 43 60 38 64 35 L65 48 C58 55 48 50 40 54 C35 56 34 64 30 64 C26 64 26 55 19 53 C12 51 9 48 7 44 Z"
+                    fill="#050507"
                     stroke="#27272a"
-                    strokeWidth="1.2"
+                    strokeWidth="1.3"
                   />
                   <path
-                    d="M14 52 C26 47 40 56 54 50 C58 48 60 52 59 57 C52 63 44 59 36 62 C25 65 18 61 13 57 Z"
-                    fill="#09090b"
+                    d="M11 50 C25 44 41 56 57 48 C62 46 63 51 61 58 C53 65 44 60 36 64 C24 67 16 62 11 57 Z"
+                    fill="#050507"
                     stroke="#27272a"
-                    strokeWidth="1.2"
+                    strokeWidth="1.3"
                   />
                   <path
-                    d="M18 44 Q32 48 48 44"
+                    d="M14 42 Q34 48 54 42 M18 56 Q36 52 52 57"
                     fill="none"
-                    stroke="#52525b"
-                    strokeOpacity="0.6"
-                    strokeWidth="1.4"
+                    stroke="#d97706"
+                    strokeOpacity="0.72"
+                    strokeWidth="1.6"
                     strokeLinecap="round"
                   />
-                  <circle cx="22" cy="65" r="3" fill="#09090b" />
-                  <circle cx="30" cy="67" r="2" fill="#09090b" />
-                  <circle cx="49" cy="64" r="2.8" fill="#09090b" />
+                  <circle cx="21" cy="67" r="3.2" fill="#050507" />
+                  <circle cx="30" cy="69" r="2.2" fill="#050507" />
+                  <circle cx="50" cy="66" r="3" fill="#050507" />
                 </svg>
               )}
             </div>
@@ -798,7 +1002,7 @@ export function HeroSlimePlayground() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 2, scale: 0.9 }}
                   transition={{ duration: 0.14 }}
-                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-red-400 shadow-[2px_2px_0_#111114] dark:border-red-500/60"
+                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-amber-500 shadow-[2px_2px_0_#111114] dark:border-amber-600/70"
                 >
                   Call Black?
                 </motion.span>
@@ -811,8 +1015,8 @@ export function HeroSlimePlayground() {
         )}
       </AnimatePresence>
 
-      {/* Black actively tying up & dragging the gang off to the right */}
-      {isTarred && (
+      {/* Black levitating during clash, symbiote capture, and dragging off right */}
+      {isBattle && (
         <div
           ref={blackRef}
           style={{
@@ -824,11 +1028,15 @@ export function HeroSlimePlayground() {
           }}
           className="pointer-events-none absolute flex flex-col items-center"
         >
-          <span className="mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-red-400 shadow-[2px_2px_0_#111114] dark:border-red-500/60">
-            {phase === "tar_tie" ? "GOTCHA." : "COMING WITH ME."}
+          <span className="mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-amber-500 shadow-[2px_2px_0_#111114] dark:border-amber-600/70">
+            {phase === "clash"
+              ? "FUTILE."
+              : phase === "tar_tie"
+              ? "GOTCHA."
+              : "COMING WITH ME."}
           </span>
           <div className="scale-[0.82] origin-bottom sm:scale-100">
-            <BlackSlime size={74} pose={phase === "tar_tie" ? "grab" : "drag"} />
+            <BlackSlime size={74} pose={phase === "dragging" ? "drag" : "grab"} />
           </div>
         </div>
       )}
@@ -844,17 +1052,37 @@ export function HeroSlimePlayground() {
             transition={{ duration: 0.22 }}
             className="absolute inset-0 z-[46] flex items-center justify-center px-4"
           >
-            {/* Residual black tar puddle on the right edge (shrinks as Moss eats it!) */}
+            {/* Residual black tar puddle on the right edge (dissolves with particles as Moss eats it!) */}
             <motion.div
               aria-hidden="true"
               animate={
                 phase === "moss_eating"
                   ? { scale: 0, opacity: 0 }
-                  : { scale: 1, opacity: 0.92 }
+                  : { scale: 1, opacity: 0.94 }
               }
               transition={{ duration: 1.2, ease: "easeInOut" }}
               className="pointer-events-none absolute bottom-1 right-4 h-7 w-28 rounded-full bg-[#09090b] shadow-[0_2px_10px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
             />
+
+            {/* Chomp particles flying while Moss eats the tar */}
+            {phase === "moss_eating" && (
+              <div className="pointer-events-none absolute bottom-6 right-16">
+                {CLASH_PARTICLES.slice(0, 6).map((p, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                    animate={{ x: p.dx * 0.9, y: p.dy * 0.9, scale: 0.1, opacity: 0 }}
+                    transition={{ duration: 0.5, delay: p.delay, repeat: 2, ease: "easeOut" }}
+                    style={{
+                      width: p.size,
+                      height: p.size,
+                      backgroundColor: idx % 2 === 0 ? "#09090b" : "#4ef0a8",
+                    }}
+                    className="absolute rounded-full border border-zinc-900/40"
+                  />
+                ))}
+              </div>
+            )}
 
             {phase === "captured" && (
               <button
@@ -869,6 +1097,6 @@ export function HeroSlimePlayground() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

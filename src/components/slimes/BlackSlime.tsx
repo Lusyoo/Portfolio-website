@@ -9,7 +9,25 @@ interface BlackSlimeProps {
   className?: string;
 }
 
-const ORBIT_ANGLES = [0, 90, 180, 270];
+const STEPS = 16;
+const ORB_OFFSETS = [0, 0.25, 0.5, 0.75];
+
+function buildOrbitKeyframes(rx: number, ry: number, phaseOffset: number) {
+  const x: number[] = [];
+  const y: number[] = [];
+  const scale: number[] = [];
+  const zIndex: number[] = [];
+
+  for (let i = 0; i <= STEPS; i++) {
+    const theta = ((i / STEPS) + phaseOffset) * Math.PI * 2;
+    x.push(Math.round(Math.cos(theta) * rx * 10) / 10);
+    y.push(Math.round(Math.sin(theta) * ry * 10) / 10);
+    // Subtle 3D depth: larger in front (sin > 0), smaller behind (sin < 0)
+    scale.push(Math.round((0.96 + Math.sin(theta) * 0.16) * 100) / 100);
+    zIndex.push(Math.sin(theta) >= 0 ? 20 : 2);
+  }
+  return { x, y, scale, zIndex };
+}
 
 export const BlackSlime = React.memo(function BlackSlime({
   size = 72,
@@ -18,6 +36,9 @@ export const BlackSlime = React.memo(function BlackSlime({
 }: BlackSlimeProps) {
   const isGrabbing = pose === "grab" || pose === "drag";
   const isDragging = pose === "drag";
+  const rx = size * 0.54;
+  const ry = size * 0.19;
+  const orbPx = Math.max(10, Math.round(size * 0.16));
 
   return (
     <div
@@ -35,7 +56,7 @@ export const BlackSlime = React.memo(function BlackSlime({
         className="pointer-events-none absolute bottom-0 left-1/2 h-2.5 w-[64%] -translate-x-1/2 rounded-full bg-[#09090b] blur-[1px]"
       />
 
-      {/* Levitating body + 4 orbiting obsidian black sphere orbs */}
+      {/* Levitating body + 4 perfect circular orbiting black sphere orbs */}
       <motion.div
         animate={
           isDragging
@@ -45,40 +66,35 @@ export const BlackSlime = React.memo(function BlackSlime({
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         className="relative h-full w-full"
       >
-        {/* 4 Orbiting Black Sphere Orbs (elliptical halo showing he's the strongest!) */}
-        <div
-          className="pointer-events-none absolute inset-[-14%] flex items-center justify-center"
-          style={{ transform: "scaleY(0.46)" }}
-        >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{
-              duration: isGrabbing ? 2.2 : 4.4,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="relative h-full w-full"
-          >
-            {ORBIT_ANGLES.map((angle) => (
-              <div
-                key={angle}
-                style={{
-                  transform: `rotate(${angle}deg) translateX(${size * 0.56}px) rotate(-${angle}deg)`,
-                }}
-                className="absolute left-1/2 top-1/2 -ml-1.5 -mt-1.5"
-              >
-                <div
-                  style={{
-                    transform: "scaleY(2.15)",
-                    background:
-                      "radial-gradient(circle at 32% 30%, #71717a 0%, #18181b 38%, #050507 100%)",
-                  }}
-                  className="h-3 w-3 rounded-full border border-zinc-500/50 shadow-[0_0_8px_rgba(0,0,0,0.85)]"
-                />
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        {/* 4 Perfect Circular Glossy Black Sphere Orbs orbiting in 3D depth */}
+        {ORB_OFFSETS.map((offset, idx) => {
+          const kf = buildOrbitKeyframes(rx, ry, offset);
+          return (
+            <motion.div
+              key={idx}
+              animate={{
+                x: kf.x,
+                y: kf.y,
+                scale: kf.scale,
+                zIndex: kf.zIndex,
+              }}
+              transition={{
+                duration: isGrabbing ? 2.2 : 4.2,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              style={{
+                width: orbPx,
+                height: orbPx,
+                marginLeft: -orbPx / 2,
+                marginTop: -orbPx / 2,
+                background:
+                  "radial-gradient(circle at 32% 28%, #d97706 0%, #451a03 28%, #09090b 68%, #000000 100%)",
+              }}
+              className="pointer-events-none absolute left-1/2 top-[56%] aspect-square rounded-full border border-amber-700/60 shadow-[0_2px_7px_rgba(0,0,0,0.85)]"
+            />
+          );
+        })}
 
         <svg
           viewBox="0 0 120 120"
@@ -132,10 +148,10 @@ export const BlackSlime = React.memo(function BlackSlime({
             fill="#111114"
           />
 
-          {/* Half-lidded glowing crimson-red eyes */}
-          <circle cx="48" cy="61" r="6" fill="#dc2626" stroke="#09090b" strokeWidth="2.2" />
+          {/* Half-lidded dark amber eyes */}
+          <circle cx="48" cy="61" r="6" fill="#b45309" stroke="#09090b" strokeWidth="2.2" />
           <circle cx="47.2" cy="61" r="2.2" fill="#111114" />
-          <circle cx="49.5" cy="59.8" r="1.4" fill="#fecaca" />
+          <circle cx="49.5" cy="59.8" r="1.4" fill="#fcd34d" />
           <rect x="41" y="54" width="14" height="5" fill="#fff5ee" />
           <line
             x1="41"
@@ -147,9 +163,9 @@ export const BlackSlime = React.memo(function BlackSlime({
             strokeLinecap="round"
           />
 
-          <circle cx="72" cy="61" r="6" fill="#dc2626" stroke="#09090b" strokeWidth="2.2" />
+          <circle cx="72" cy="61" r="6" fill="#b45309" stroke="#09090b" strokeWidth="2.2" />
           <circle cx="71.2" cy="61" r="2.2" fill="#111114" />
-          <circle cx="73.5" cy="59.8" r="1.4" fill="#fecaca" />
+          <circle cx="73.5" cy="59.8" r="1.4" fill="#fcd34d" />
           <rect x="65" y="54" width="14" height="5" fill="#fff5ee" />
           <line
             x1="65"
@@ -182,9 +198,9 @@ export const BlackSlime = React.memo(function BlackSlime({
             />
           )}
 
-          {/* Glossy obsidian chest orb with subtle red-white glint */}
-          <circle cx="60" cy="85" r="7.5" fill="#09090b" stroke="#52525b" strokeWidth="2" />
-          <circle cx="57.5" cy="82.5" r="2.2" fill="#fca5a5" fillOpacity="0.9" />
+          {/* Glossy obsidian chest orb with dark amber highlight */}
+          <circle cx="60" cy="85" r="7.5" fill="#09090b" stroke="#b45309" strokeWidth="2" />
+          <circle cx="57.5" cy="82.5" r="2.3" fill="#f59e0b" fillOpacity="0.95" />
 
           {/* Chibi hands: left reaches out with tar, right holds coiled sticky tar */}
           <circle
