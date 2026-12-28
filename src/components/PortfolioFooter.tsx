@@ -56,10 +56,10 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
     <>
       <footer className="border-t border-stone-200/80 bg-[#f3f1ec] text-zinc-700 transition-colors duration-300 dark:border-white/10 dark:bg-[#0e0e10] dark:text-zinc-400">
         <div className="mx-auto max-w-5xl px-6 pb-10 pt-14 sm:px-8 sm:pt-20 lg:px-10">
-          {/* Top Editorial Row: Statement + Interactive Slimes | Link Directory */}
+          {/* Top Editorial Row: Statement + Interactive Slimes (sm+) | Link Directory */}
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
-            {/* Left (centered on mobile, left-aligned on sm+): Statement + Slimes */}
-            <div className="flex flex-col items-center space-y-5 text-center sm:items-start sm:text-left lg:col-span-5">
+            {/* Left (sm+ only): Statement + Slimes */}
+            <div className="hidden flex-col items-start space-y-5 text-left sm:flex lg:col-span-5">
               <h2 className="text-2xl font-black uppercase leading-[1.06] tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                 Let&apos;s build
                 <br />
@@ -125,8 +125,8 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               </div>
             </div>
 
-            {/* Right: Clean multi-column link grid */}
-            <div className="grid grid-cols-2 gap-8 border-t border-stone-300/60 pt-8 dark:border-white/10 sm:grid-cols-3 sm:border-t-0 sm:pt-0 lg:col-span-7 lg:pl-6">
+            {/* Right: Clean multi-column link grid (centered on mobile, left-aligned on sm+) */}
+            <div className="grid grid-cols-2 gap-8 text-center sm:grid-cols-3 sm:text-left lg:col-span-7 lg:pl-6">
               {/* Column 1: Explore */}
               <div className="space-y-3">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 dark:text-white">
@@ -158,7 +158,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-zinc-950 dark:hover:text-white"
+                        className="inline-flex items-center justify-center gap-1 transition-colors duration-200 hover:text-zinc-950 dark:hover:text-white sm:justify-start"
                       >
                         <span>{project.title}</span>
                         <ArrowUpRight className="h-3 w-3 opacity-50" />
@@ -168,12 +168,12 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
                 </ul>
               </div>
 
-              {/* Column 3: Connect (clean pill row on mobile, vertical list on sm+) */}
+              {/* Column 3: Connect (centered pill row on mobile, vertical list on sm+) */}
               <div className="col-span-2 space-y-3 sm:col-span-1">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 dark:text-white">
                   Connect
                 </div>
-                <div className="flex flex-wrap gap-2 sm:hidden">
+                <div className="flex flex-wrap justify-center gap-2 sm:hidden">
                   <a
                     href={`mailto:${data.owner.email}`}
                     className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-zinc-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
