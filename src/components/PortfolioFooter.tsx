@@ -55,64 +55,80 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
   return (
     <>
       <footer className="border-t border-stone-200/80 bg-[#f3f1ec] text-zinc-700 transition-colors duration-300 dark:border-white/10 dark:bg-[#0e0e10] dark:text-zinc-400">
-        <div className="mx-auto max-w-5xl px-6 pb-10 pt-16 sm:px-8 sm:pt-20 lg:px-10">
-          {/* Top Editorial Row: Bold Statement + Interactive Slime Crew | Multi-Column Links */}
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Left: Bold VSCO-style statement + playful peeking slimes */}
-            <div className="space-y-6 lg:col-span-5">
-              <h2 className="text-3xl font-black uppercase leading-[1.02] tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+        <div className="mx-auto max-w-5xl px-6 pb-10 pt-14 sm:px-8 sm:pt-20 lg:px-10">
+          {/* Top Editorial Row: Statement + Interactive Slimes | Link Directory */}
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+            {/* Left (centered on mobile, left-aligned on sm+): Statement + Slimes */}
+            <div className="flex flex-col items-center space-y-5 text-center sm:items-start sm:text-left lg:col-span-5">
+              <h2 className="text-2xl font-black uppercase leading-[1.06] tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                 Let&apos;s build
                 <br />
                 something good.
               </h2>
 
               {/* Playful interactive slime farewell bar */}
-              <div className="space-y-3 pt-1">
-                <div className="relative inline-flex min-h-[34px] min-w-[204px] items-center rounded-xl border-2 border-zinc-900 bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)]">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={`${activeSlime}-${farewell}`}
-                      initial={{ opacity: 0, y: 2 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -2 }}
-                      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      {farewell}
-                    </motion.span>
-                  </AnimatePresence>
-                  {/* Animated comic pointer tail aimed at whichever slime is speaking */}
-                  <motion.span
-                    aria-hidden="true"
-                    animate={{ left: SLIME_ORDER.indexOf(activeSlime) * 52 + 19 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute -bottom-[6px] h-2.5 w-2.5 rotate-45 border-b-2 border-r-2 border-zinc-900 bg-white dark:border-white/80 dark:bg-zinc-900"
-                  />
-                </div>
-
+              <div className="pt-10">
                 <div className="flex items-end gap-1">
-                  {SLIME_ORDER.map((id) => (
-                    <div
-                      key={id}
-                      className={`transition-transform duration-300 ease-out ${
-                        activeSlime === id ? "-translate-y-1" : "opacity-85 hover:opacity-100"
-                      }`}
-                    >
-                      <SlimeAvatar
-                        slimeId={id}
-                        size={48}
-                        hovered={activeSlime === id}
-                        onPoke={() => handleSlimePoke(id)}
-                      />
-                    </div>
-                  ))}
+                  {SLIME_ORDER.map((id, idx) => {
+                    const isActive = activeSlime === id;
+                    return (
+                      <div key={id} className="relative flex flex-col items-center">
+                        <AnimatePresence>
+                          {isActive && (
+                            <motion.div
+                              key={`${id}-${farewell}`}
+                              initial={{ opacity: 0, y: 4, scale: 0.92 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -3, scale: 0.94 }}
+                              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                              className={`pointer-events-none absolute bottom-full z-20 mb-2 w-max max-w-[220px] rounded-xl border-2 border-zinc-900 bg-white px-3 py-1.5 font-mono text-[11px] font-bold leading-snug text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] ${
+                                idx === 0
+                                  ? "left-0 sm:left-0"
+                                  : idx === SLIME_ORDER.length - 1
+                                  ? "right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2"
+                                  : "left-1/2 -translate-x-1/2"
+                              }`}
+                            >
+                              {farewell}
+                              <span
+                                aria-hidden="true"
+                                className={`absolute -bottom-[6px] h-2.5 w-2.5 rotate-45 border-b-2 border-r-2 border-zinc-900 bg-white dark:border-white/80 dark:bg-zinc-900 ${
+                                  idx === 0
+                                    ? "left-5"
+                                    : idx === SLIME_ORDER.length - 1
+                                    ? "right-5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2"
+                                    : "left-1/2 -translate-x-1/2"
+                                }`}
+                              />
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+
+                        <div
+                          className={`transition-transform duration-300 ease-out ${
+                            isActive
+                              ? "-translate-y-1"
+                              : "opacity-85 hover:opacity-100"
+                          }`}
+                        >
+                          <SlimeAvatar
+                            slimeId={id}
+                            size={48}
+                            hovered={isActive}
+                            onPoke={() => handleSlimePoke(id)}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Right: Clean 3-column VSCO-inspired link grid */}
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-6">
-              {/* Column 1: Sections */}
-              <div className="space-y-3.5">
+            {/* Right: Clean multi-column link grid */}
+            <div className="grid grid-cols-2 gap-8 border-t border-stone-300/60 pt-8 dark:border-white/10 sm:grid-cols-3 sm:border-t-0 sm:pt-0 lg:col-span-7 lg:pl-6">
+              {/* Column 1: Explore */}
+              <div className="space-y-3">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 dark:text-white">
                   Explore
                 </div>
@@ -131,7 +147,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               </div>
 
               {/* Column 2: Projects */}
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 dark:text-white">
                   Projects
                 </div>
@@ -152,12 +168,37 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
                 </ul>
               </div>
 
-              {/* Column 3: Connect */}
-              <div className="col-span-2 space-y-3.5 sm:col-span-1">
+              {/* Column 3: Connect (clean pill row on mobile, vertical list on sm+) */}
+              <div className="col-span-2 space-y-3 sm:col-span-1">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 dark:text-white">
                   Connect
                 </div>
-                <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm sm:flex-col sm:gap-2.5">
+                <div className="flex flex-wrap gap-2 sm:hidden">
+                  <a
+                    href={`mailto:${data.owner.email}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-zinc-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Email
+                  </a>
+                  <a
+                    href={data.owner.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-zinc-900/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-zinc-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
+                  >
+                    GitHub <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                  </a>
+                  <a
+                    href={data.owner.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-zinc-900/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-zinc-900 dark:border-white/15 dark:bg-white/[0.05] dark:text-white"
+                  >
+                    LinkedIn <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                  </a>
+                </div>
+                <ul className="hidden space-y-2.5 text-sm sm:block">
                   <li>
                     <a
                       href={`mailto:${data.owner.email}`}
@@ -193,8 +234,8 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
             </div>
           </div>
 
-          {/* Middle Brand & CTA Bar (VSCO style) */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+          {/* Desktop/Tablet Middle Brand & CTA Bar (hidden on mobile to avoid duplicate buttons) */}
+          <div className="mt-14 hidden items-center justify-between gap-5 sm:flex">
             <a
               href="#top"
               className="inline-flex items-center gap-3 transition hover:opacity-85"
@@ -228,8 +269,18 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
           </div>
 
           {/* Bottom Hairline Meta Row */}
-          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-stone-300/70 pt-6 text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-500 sm:flex-row">
-            <span>{data.owner.location}</span>
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-stone-300/70 pt-6 text-center text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-500 sm:flex-row sm:text-left">
+            <div className="flex items-center gap-2.5 sm:hidden">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-900/20 bg-white/80 font-mono text-[10px] font-black text-zinc-950 dark:border-white/20 dark:bg-white/[0.06] dark:text-white">
+                JL
+              </span>
+              <span className="font-semibold text-zinc-900 dark:text-zinc-200">
+                {data.owner.name}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{data.owner.location}</span>
+            </div>
+            <span className="hidden sm:inline">{data.owner.location}</span>
             <span>© {new Date().getFullYear()} {data.owner.name}.</span>
           </div>
         </div>

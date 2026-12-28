@@ -75,9 +75,9 @@ export function SectionSlimeBubble({
         </div>
       </div>
 
-      {/* Responsive comic speech bubble: inline on mobile, floating above head on sm+ */}
+      {/* Responsive comic speech bubble: inline on mobile, auto-sized floating bubble above head on sm+ */}
       <div
-        className={`relative flex min-h-[72px] min-w-0 flex-1 items-center rounded-xl border-2 border-zinc-900 bg-white px-3.5 py-2.5 font-mono text-[11px] font-bold leading-relaxed text-zinc-950 shadow-[2px_2px_0_#111114] transition-all duration-200 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:pointer-events-none sm:absolute sm:bottom-[72px] sm:right-0 sm:z-20 sm:min-h-0 sm:w-72 sm:flex-none sm:leading-snug ${
+        className={`relative flex min-h-[72px] min-w-0 flex-1 items-center rounded-xl border-2 border-zinc-900 bg-white px-3.5 py-2.5 font-mono text-[11px] font-bold leading-relaxed text-zinc-950 shadow-[2px_2px_0_#111114] transition-all duration-200 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:pointer-events-none sm:absolute sm:bottom-[72px] sm:right-0 sm:z-20 sm:min-h-0 sm:w-max sm:max-w-[18rem] sm:flex-none sm:leading-snug ${
           isVisible
             ? "sm:translate-y-0 sm:scale-100 sm:opacity-100"
             : "sm:translate-y-1.5 sm:scale-95 sm:opacity-0"
