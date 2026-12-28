@@ -493,7 +493,7 @@ export function HeroSlimePlayground() {
     <div
       ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
-      className="relative left-1/2 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
+      className="relative left-1/2 isolate z-0 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
     >
       {SLIME_ORDER.map((id) => {
         const actor = uiActors[id];
