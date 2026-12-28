@@ -32,7 +32,7 @@ export function ContactSlimeLineup() {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col items-center self-center pt-12 lg:items-end lg:self-end"
+      className="flex flex-col items-center self-center pt-6 lg:items-end lg:self-end lg:pt-12"
     >
       <div className="flex origin-bottom scale-[0.82] items-end gap-1 sm:scale-100 sm:gap-2">
         {/* Sol */}

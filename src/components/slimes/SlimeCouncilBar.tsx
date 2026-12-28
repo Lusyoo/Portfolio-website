@@ -193,17 +193,17 @@ export function SlimeCouncilBar({ ownerName }: SlimeCouncilBarProps) {
         </div>
       </div>
 
-      {/* Mobile Burger Menu Dropdown */}
+      {/* Mobile Burger Menu Dropdown (positioned absolutely so it never shifts header height or cancels anchor scroll) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.nav
             key="mobile-burger-nav"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-stone-200/80 bg-[#faf9f6]/95 backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/95 md:hidden"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full z-50 border-b border-stone-200/80 bg-[#faf9f6]/98 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#141416]/98 md:hidden"
           >
             <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6">
               {NAV_LINKS.map((item) => {
@@ -212,9 +212,15 @@ export function SlimeCouncilBar({ ownerName }: SlimeCouncilBarProps) {
                   <a
                     key={item.href}
                     href={item.href}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
                       setActiveId(item.id);
                       setMenuOpen(false);
+                      const target = document.getElementById(item.id);
+                      if (target) {
+                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        window.history.replaceState(null, "", item.href);
+                      }
                     }}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition ${
                       isActive

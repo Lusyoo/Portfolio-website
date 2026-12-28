@@ -702,7 +702,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
           id="contact"
           className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-50/60 p-7 dark:border-white/10 dark:bg-white/[0.02] sm:p-10 lg:p-14"
         >
-          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-10">
             <div className="max-w-lg space-y-4 sm:space-y-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
                 Contact
