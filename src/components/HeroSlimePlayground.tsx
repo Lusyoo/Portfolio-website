@@ -817,40 +817,64 @@ export function HeroSlimePlayground() {
         </div>
       )}
 
-      {/* Captured state: pure black tar puddle + button to let Moss eat the tar */}
+      {/* Captured state: Moss peeking & struggling on the right edge in Black's spot — click Moss to chomp free! */}
       <AnimatePresence>
-        {(phase === "captured" || phase === "moss_eating") && (
-          <motion.div
-            key="captured-tar-controls"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.22 }}
-            className="absolute inset-0 z-[46] flex items-center justify-center px-4"
+        {phase === "captured" && (
+          <motion.button
+            key="moss-struggling-peeker"
+            type="button"
+            onClick={handleMossEatTar}
+            aria-label="Help Moss chomp through the black tar to free the slimes"
+            initial={{ x: 44, opacity: 0 }}
+            animate={{
+              x: [14, 6, 16, 8, 14],
+              y: [0, -3, 1, -2, 0],
+              rotate: [-6, -13, -4, -11, -6],
+              opacity: 1,
+            }}
+            exit={{ x: 48, opacity: 0 }}
+            transition={{
+              x: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
+              y: { duration: 0.65, repeat: Infinity, ease: "easeInOut" },
+              rotate: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
+              opacity: { duration: 0.25 },
+            }}
+            className="group absolute bottom-1 right-0 z-[46] flex cursor-pointer flex-col items-end focus:outline-none"
           >
-            {/* Residual pure black tar puddle on the right edge */}
-            <motion.div
-              aria-hidden="true"
-              animate={
-                phase === "moss_eating"
-                  ? { scale: 0, opacity: 0 }
-                  : { scale: 1, opacity: 0.96 }
-              }
-              transition={{ duration: 1.2, ease: "easeInOut" }}
-              className="pointer-events-none absolute bottom-1 right-4 h-7 w-28 rounded-full bg-[#050507] shadow-[0_2px_10px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
-            />
+            <span className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-emerald-700 shadow-[2px_2px_0_#111114] transition group-hover:scale-105 dark:border-emerald-400/80 dark:bg-zinc-900 dark:text-[#4ef0a8]">
+              <span className="group-hover:hidden">HELP!! (TAP ME!)</span>
+              <span className="hidden group-hover:inline">CHOMP THE TAR!!</span>
+            </span>
 
-            {phase === "captured" && (
-              <button
-                type="button"
-                onClick={handleMossEatTar}
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-white/90 px-4 py-2 font-mono text-xs font-bold text-zinc-900 shadow-md backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-white dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            <div className="relative scale-[0.82] origin-bottom-right sm:scale-100">
+              <SlimeAvatar
+                slimeId="curious"
+                size={70}
+                action="stumble"
+                facing={-1}
+                interactive={false}
+              />
+              {/* Pure-black Kraken tentacle coiled around Moss pulling him right */}
+              <svg
+                viewBox="0 0 84 72"
+                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                aria-hidden="true"
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-[#4ef0a8]" />
-                <span>Let Moss eat the tar</span>
-              </button>
-            )}
-          </motion.div>
+                <path
+                  d="M16 44 Q36 52 56 42 Q70 36 86 44 L86 52 Q68 46 54 51 Q34 59 14 51 Z"
+                  fill="#050507"
+                  stroke="#222228"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M20 55 Q38 49 58 56 Q72 60 86 56 L86 63 Q70 67 54 62 Q36 57 18 61 Z"
+                  fill="#050507"
+                  stroke="#222228"
+                  strokeWidth="1.2"
+                />
+              </svg>
+            </div>
+          </motion.button>
         )}
       </AnimatePresence>
     </motion.div>
