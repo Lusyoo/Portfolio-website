@@ -55,11 +55,30 @@ const HEX_PROJECT_LINES: Record<string, string> = {
     "UrlShorty: Java 21 + Spring Boot 4 REST API with duplicate checks and clean error handling.",
 };
 
-const PROJECT_IMAGES: Record<string, string> = {
-  alumnity: "/images/projects/alumnity.svg",
-  kitafix: "/images/projects/kitafix.svg",
-  scholarch: "/images/projects/scholarch.svg",
-  urlshorty: "/images/projects/urlshorty.svg",
+const PROJECT_MEDIA: Record<
+  string,
+  { src: string; portrait?: boolean; backdrop?: string }
+> = {
+  alumnity: {
+    src: "/images/projects/alumnity.jpg",
+    portrait: true,
+    backdrop: "bg-[#13294b]",
+  },
+  kitafix: {
+    src: "/images/projects/kitafix.jpg",
+    portrait: true,
+    backdrop: "bg-[#eaf2fb]",
+  },
+  scholarch: {
+    src: "/images/projects/scholarch.png",
+    portrait: false,
+    backdrop: "bg-white",
+  },
+  urlshorty: {
+    src: "/images/projects/urlshorty.svg",
+    portrait: false,
+    backdrop: "bg-[#1c1c1e]",
+  },
 };
 
 const SOL_SERVICE_LINES: Record<string, string> = {
@@ -346,17 +365,36 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                       className="cursor-pointer"
                     >
                       {/* Project Preview Image */}
-                      {PROJECT_IMAGES[currentProj.id] && (
-                        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 bg-[#141416] dark:border-white/10">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={PROJECT_IMAGES[currentProj.id]}
-                            alt={`${currentProj.title} preview`}
-                            loading="lazy"
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                      )}
+                      {PROJECT_MEDIA[currentProj.id] && (() => {
+                        const media = PROJECT_MEDIA[currentProj.id];
+                        return (
+                          <div
+                            className={`relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 dark:border-white/10 ${
+                              media.backdrop ?? "bg-[#141416]"
+                            }`}
+                          >
+                            {media.portrait ? (
+                              <div className="flex h-full w-full items-center justify-center p-3">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={media.src}
+                                  alt={`${currentProj.title} screenshot`}
+                                  loading="lazy"
+                                  className="h-full w-auto rounded-xl object-contain shadow-lg ring-1 ring-black/15"
+                                />
+                              </div>
+                            ) : (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img
+                                src={media.src}
+                                alt={`${currentProj.title} screenshot`}
+                                loading="lazy"
+                                className="h-full w-full object-cover object-center"
+                              />
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       <div className="space-y-5 p-6">
                         {/* Top Meta */}
@@ -467,17 +505,36 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                 className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-50/40 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#4b6cb7]/60 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-[#7aa2f7]/55"
               >
                 {/* Project Preview Image */}
-                {PROJECT_IMAGES[project.id] && (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 bg-[#141416] dark:border-white/10">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={PROJECT_IMAGES[project.id]}
-                      alt={`${project.title} preview`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
+                {PROJECT_MEDIA[project.id] && (() => {
+                  const media = PROJECT_MEDIA[project.id];
+                  return (
+                    <div
+                      className={`relative aspect-[16/9] w-full overflow-hidden border-b border-zinc-200/70 dark:border-white/10 ${
+                        media.backdrop ?? "bg-[#141416]"
+                      }`}
+                    >
+                      {media.portrait ? (
+                        <div className="flex h-full w-full items-center justify-center p-3">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={media.src}
+                            alt={`${project.title} screenshot`}
+                            loading="lazy"
+                            className="h-full w-auto rounded-xl object-contain shadow-lg ring-1 ring-black/15 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                          />
+                        </div>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={media.src}
+                          alt={`${project.title} screenshot`}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      )}
+                    </div>
+                  );
+                })()}
 
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div className="space-y-3">

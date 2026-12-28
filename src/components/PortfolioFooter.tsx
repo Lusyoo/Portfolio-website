@@ -67,8 +67,8 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               </h2>
 
               {/* Playful interactive slime farewell bar */}
-              <div className="space-y-2.5 pt-1">
-                <div className="relative inline-flex min-h-[34px] items-center rounded-xl border-2 border-zinc-900 bg-white px-3 py-1.5 font-mono text-[11px] font-bold text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)]">
+              <div className="space-y-3 pt-1">
+                <div className="relative inline-flex min-h-[34px] min-w-[204px] items-center rounded-xl border-2 border-zinc-900 bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
                       key={`${activeSlime}-${farewell}`}
@@ -80,6 +80,13 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
                       {farewell}
                     </motion.span>
                   </AnimatePresence>
+                  {/* Animated comic pointer tail aimed at whichever slime is speaking */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ left: SLIME_ORDER.indexOf(activeSlime) * 52 + 19 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute -bottom-[6px] h-2.5 w-2.5 rotate-45 border-b-2 border-r-2 border-zinc-900 bg-white dark:border-white/80 dark:bg-zinc-900"
+                  />
                 </div>
 
                 <div className="flex items-end gap-1">
@@ -223,7 +230,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
           {/* Bottom Hairline Meta Row */}
           <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-stone-300/70 pt-6 text-xs text-zinc-500 dark:border-white/10 dark:text-zinc-500 sm:flex-row">
             <span>{data.owner.location}</span>
-            <span>© {new Date().getFullYear()} {data.owner.name}. Built with Next.js &amp; four slimes.</span>
+            <span>© {new Date().getFullYear()} {data.owner.name}.</span>
           </div>
         </div>
       </footer>

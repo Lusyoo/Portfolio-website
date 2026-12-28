@@ -1,35 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
-  <defs>
-    <radialGradient id="g-urlshorty" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#141416" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="640" height="360" fill="#141416"/>
-  <rect width="640" height="360" fill="url(#g-urlshorty)"/>
-  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
-    <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/>
-  </g>
+  <!-- Authentic Postman Dark UI Window for UrlShorty -->
+  <rect width="640" height="360" fill="#1c1c1e"/>
 
-  <!-- Request Card -->
-  <rect x="64" y="54" width="512" height="92" rx="18" fill="#1b1c22" stroke="#ffffff" stroke-opacity="0.1"/>
-  <rect x="86" y="76" width="58" height="24" rx="8" fill="#7aa2f7" fill-opacity="0.2" stroke="#7aa2f7" stroke-opacity="0.5"/>
-  <text x="115" y="92" text-anchor="middle" fill="#7aa2f7" font-family="ui-monospace, monospace" font-size="11" font-weight="700">POST</text>
-  <text x="158" y="92" fill="#e4e4e7" font-family="ui-monospace, monospace" font-size="13" font-weight="600">/api/shorten</text>
-  <text x="86" y="126" fill="#71717a" font-family="ui-monospace, monospace" font-size="11">https://example.com/articles/2026/spring-boot-4-rest-api-guide?ref=portfolio</text>
+  <!-- Top Postman Tab Bar -->
+  <rect width="640" height="34" fill="#212124"/>
+  <line x1="0" y1="34" x2="640" y2="34" stroke="#303036" stroke-width="1"/>
+  <circle cx="18" cy="17" r="4.5" fill="#ff5f56"/>
+  <circle cx="34" cy="17" r="4.5" fill="#ffbd2e"/>
+  <circle cx="50" cy="17" r="4.5" fill="#27c93f"/>
+  <!-- Active Tab -->
+  <rect x="70" y="5" width="188" height="29" rx="6" fill="#1c1c1e"/>
+  <text x="84" y="23" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">POST</text>
+  <text x="118" y="23" fill="#e4e4e7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">POST /api/shorten</text>
+  <rect x="70" y="32" width="188" height="2" fill="#ff6c37"/>
 
-  <!-- Down Arrow -->
-  <circle cx="320" cy="178" r="18" fill="#1e2029" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="1.5"/>
-  <path d="M320 171v14M314 179l6 6 6-6" stroke="#7aa2f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- URL Bar Row -->
+  <rect x="18" y="48" width="516" height="34" rx="6" fill="#26262a" stroke="#38383f" stroke-width="1"/>
+  <text x="32" y="69" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="800">POST</text>
+  <line x1="74" y1="54" x2="74" y2="76" stroke="#38383f" stroke-width="1"/>
+  <text x="86" y="69" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">http://localhost:8080/api/shorten</text>
+  <!-- Postman Send Button -->
+  <rect x="544" y="48" width="78" height="34" rx="6" fill="#2563eb"/>
+  <text x="583" y="69" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Send</text>
 
-  <!-- Response Card -->
-  <rect x="64" y="210" width="512" height="98" rx="18" fill="#1b1c22" stroke="#4ef0a8" stroke-opacity="0.38"/>
-  <rect x="86" y="232" width="102" height="24" rx="12" fill="#4ef0a8" fill-opacity="0.16" stroke="#4ef0a8" stroke-opacity="0.5"/>
-  <circle cx="101" cy="244" r="4" fill="#4ef0a8"/>
-  <text x="112" y="248" fill="#4ef0a8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">201 CREATED</text>
-  <text x="478" y="248" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">Java 21 · JPA</text>
+  <!-- Request Tabs -->
+  <text x="22" y="102" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600">Params</text>
+  <text x="72" y="102" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="600">Headers</text>
+  <text x="128" y="102" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700">Body</text>
+  <circle cx="160" cy="98" r="3" fill="#22c55e"/>
+  <rect x="126" y="108" width="38" height="2" fill="#ff6c37"/>
+  <text x="182" y="102" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="10">raw · JSON</text>
+  <line x1="18" y1="110" x2="622" y2="110" stroke="#2c2c32" stroke-width="1"/>
 
-  <!-- Short URL Pill -->
-  <rect x="86" y="268" width="220" height="24" rx="12" fill="#ffffff" fill-opacity="0.06"/>
-  <text x="102" y="284" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">shorty.dev/a9K3xP2q</text>
+  <!-- Request JSON Body Box -->
+  <rect x="18" y="120" width="604" height="68" rx="6" fill="#151518" stroke="#2c2c32" stroke-width="1"/>
+  <text x="30" y="140" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">1</text>
+  <text x="30" y="158" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">2</text>
+  <text x="30" y="176" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">3</text>
+  <text x="48" y="140" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">{</text>
+  <text x="64" y="158" fill="#7aa2f7" font-family="ui-monospace, monospace" font-size="11">"originalUrl"</text>
+  <text x="158" y="158" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">:</text>
+  <text x="170" y="158" fill="#4ef0a8" font-family="ui-monospace, monospace" font-size="11">"https://github.com/Lusyoo/UrlShorty"</text>
+  <text x="48" y="176" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">}</text>
+
+  <!-- Response Section Header -->
+  <line x1="0" y1="202" x2="640" y2="202" stroke="#2e2e34" stroke-width="1"/>
+  <text x="22" y="222" fill="#e4e4e7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700">Response</text>
+  <rect x="396" y="209" width="88" height="20" rx="4" fill="#22c55e" fill-opacity="0.16"/>
+  <text x="440" y="223" text-anchor="middle" fill="#4ade80" font-family="ui-monospace, monospace" font-size="10" font-weight="700">201 Created</text>
+  <text x="498" y="223" fill="#4ade80" font-family="ui-monospace, monospace" font-size="10">18 ms</text>
+  <text x="546" y="223" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="10">142 B</text>
+
+  <!-- Response JSON Body Box -->
+  <rect x="18" y="236" width="604" height="106" rx="6" fill="#151518" stroke="#2c2c32" stroke-width="1"/>
+  <text x="30" y="256" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">1</text>
+  <text x="30" y="274" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">2</text>
+  <text x="30" y="292" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">3</text>
+  <text x="30" y="310" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">4</text>
+  <text x="30" y="328" fill="#52525b" font-family="ui-monospace, monospace" font-size="11">5</text>
+
+  <text x="48" y="256" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">{</text>
+  <text x="64" y="274" fill="#7aa2f7" font-family="ui-monospace, monospace" font-size="11">"shortCode"</text>
+  <text x="144" y="274" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">:</text>
+  <text x="156" y="274" fill="#4ef0a8" font-family="ui-monospace, monospace" font-size="11">"a9K3xP2q"</text>
+  <text x="232" y="274" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">,</text>
+
+  <text x="64" y="292" fill="#7aa2f7" font-family="ui-monospace, monospace" font-size="11">"shortUrl"</text>
+  <text x="136" y="292" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">:</text>
+  <text x="148" y="292" fill="#4ef0a8" font-family="ui-monospace, monospace" font-size="11">"http://localhost:8080/a9K3xP2q"</text>
+  <text x="378" y="292" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">,</text>
+
+  <text x="64" y="310" fill="#7aa2f7" font-family="ui-monospace, monospace" font-size="11">"status"</text>
+  <text x="122" y="310" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">:</text>
+  <text x="134" y="310" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11">201</text>
+
+  <text x="48" y="328" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">}</text>
 </svg>
