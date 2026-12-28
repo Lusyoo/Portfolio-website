@@ -7,7 +7,7 @@ import { SLIME_ORDER } from "@/lib/slimes";
 import { playBlackVoice, playSlimeVoice } from "@/lib/slimeVoice";
 import { SlimeAvatar, type SlimeAction } from "@/components/slimes/SlimeAvatar";
 import { BlackSlime } from "@/components/slimes/BlackSlime";
-import { BattleFxCanvas } from "@/components/slimes/BattleFxCanvas";
+import { BattleFxCanvas, type BattleForces } from "@/components/slimes/BattleFxCanvas";
 
 type PlaygroundPhase =
   | "roam"
@@ -128,6 +128,12 @@ export function HeroSlimePlayground() {
   const phaseRef = useRef<PlaygroundPhase>("roam");
   const phaseTimerRef = useRef<number>(0);
   const blackXRef = useRef<number>(92);
+  const startLoopRef = useRef<(() => void) | null>(null);
+  const forcesRef = useRef<BattleForces>({
+    offsetX: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
+    offsetY: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
+    boosts: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
+  });
   const [blackHovered, setBlackHovered] = useState(false);
 
   // React state ONLY stores discrete UI props (action, facing, pop) — never 60fps x position!
@@ -158,12 +164,15 @@ export function HeroSlimePlayground() {
 
     const applyPositions = () => {
       let minX = 100;
+      const forces = forcesRef.current;
       for (const id of SLIME_ORDER) {
         const el = elRefs.current[id];
         const x = actorsRef.current[id].x;
         if (x < minX) minX = x;
         if (el) {
-          el.style.transform = `translate3d(calc(${x}vw - 50%), 0, 0)`;
+          const ox = phaseRef.current === "clash" ? forces.offsetX[id] : 0;
+          const oy = phaseRef.current === "clash" ? forces.offsetY[id] : 0;
+          el.style.transform = `translate3d(calc(${x}vw - 50% + ${ox}px), ${oy}px, 0)`;
         }
       }
       if (blackRef.current) {
@@ -558,6 +567,7 @@ export function HeroSlimePlayground() {
         rafId = requestAnimationFrame(tick);
       }
     };
+    startLoopRef.current = start;
 
     const stop = () => {
       if (rafId !== 0) {
@@ -609,9 +619,10 @@ export function HeroSlimePlayground() {
     });
 
     blackXRef.current = 98;
-    phaseTimerRef.current = 2.25;
+    phaseTimerRef.current = 2.65;
     phaseRef.current = "clash";
     setPhase("clash");
+    startLoopRef.current?.();
 
     setUiActors({
       recruiter: { action: "cheer", facing: 1, pop: "CURLY SHIELD!!" },
@@ -634,6 +645,7 @@ export function HeroSlimePlayground() {
     phaseTimerRef.current = 1.55;
     phaseRef.current = "moss_eating";
     setPhase("moss_eating");
+    startLoopRef.current?.();
 
     setUiActors({
       recruiter: { action: "cheer", facing: -1, pop: "GO MOSS!!" },
@@ -644,6 +656,12 @@ export function HeroSlimePlayground() {
   };
 
   const handleMeddle = (id: SlimeId) => {
+    // Interactive clash boost: clicking a slime during clash supercharges their defense!
+    if (phaseRef.current === "clash") {
+      playSlimeVoice(id, 2);
+      forcesRef.current.boosts[id] = 1;
+      return;
+    }
     if (phaseRef.current !== "roam") return;
     playSlimeVoice(id, 3);
     const clicked = actorsRef.current[id];
@@ -688,6 +706,7 @@ export function HeroSlimePlayground() {
       {phase !== "roam" && phase !== "captured" && (
         <BattleFxCanvas
           phase={phase}
+          forcesRef={forcesRef}
           getPositions={() => ({
             slimes: {
               recruiter: actorsRef.current.recruiter.x,
@@ -763,13 +782,13 @@ export function HeroSlimePlayground() {
             aria-label="Call Black to tie up the slimes in tar"
             initial={{ x: 40, opacity: 0 }}
             animate={{
-              x: blackHovered ? 8 : 26,
+              x: blackHovered ? -2 : 12,
               opacity: 1,
-              rotate: blackHovered ? -4 : -10,
+              rotate: blackHovered ? -4 : -9,
             }}
             exit={{ x: 48, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
-            className="group absolute bottom-1 right-0 z-[45] flex cursor-pointer flex-col items-end focus:outline-none"
+            className="group absolute bottom-1 right-2 z-[50] flex cursor-pointer flex-col items-end p-1 focus:outline-none sm:right-3"
           >
             <AnimatePresence>
               {blackHovered && (
@@ -839,7 +858,7 @@ export function HeroSlimePlayground() {
               rotate: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
               opacity: { duration: 0.25 },
             }}
-            className="group absolute bottom-1 right-0 z-[46] flex cursor-pointer flex-col items-end focus:outline-none"
+            className="group absolute bottom-1 right-2 z-[50] flex cursor-pointer flex-col items-end p-1 focus:outline-none sm:right-3"
           >
             <span className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-emerald-700 shadow-[2px_2px_0_#111114] transition group-hover:scale-105 dark:border-emerald-400/80 dark:bg-zinc-900 dark:text-[#4ef0a8]">
               <span className="group-hover:hidden">HELP!! (TAP ME!)</span>
