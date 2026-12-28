@@ -89,9 +89,9 @@ export const BlackSlime = React.memo(function BlackSlime({
                 marginLeft: -orbPx / 2,
                 marginTop: -orbPx / 2,
                 background:
-                  "radial-gradient(circle at 32% 28%, #d97706 0%, #451a03 28%, #09090b 68%, #000000 100%)",
+                  "radial-gradient(circle at 32% 28%, #f4f4f5 0%, #3f3f46 28%, #09090b 68%, #000000 100%)",
               }}
-              className="pointer-events-none absolute left-1/2 top-[56%] aspect-square rounded-full border border-amber-700/60 shadow-[0_2px_7px_rgba(0,0,0,0.85)]"
+              className="pointer-events-none absolute left-1/2 top-[56%] aspect-square rounded-full border border-zinc-200/45 shadow-[0_2px_7px_rgba(0,0,0,0.85)]"
             />
           );
         })}
@@ -148,10 +148,10 @@ export const BlackSlime = React.memo(function BlackSlime({
             fill="#111114"
           />
 
-          {/* Half-lidded dark amber eyes */}
-          <circle cx="48" cy="61" r="6" fill="#b45309" stroke="#09090b" strokeWidth="2.2" />
+          {/* Half-lidded soft white eerie eyes */}
+          <circle cx="48" cy="61" r="6" fill="#e4e4e7" stroke="#09090b" strokeWidth="2.2" />
           <circle cx="47.2" cy="61" r="2.2" fill="#111114" />
-          <circle cx="49.5" cy="59.8" r="1.4" fill="#fcd34d" />
+          <circle cx="49.5" cy="59.8" r="1.4" fill="#ffffff" />
           <rect x="41" y="54" width="14" height="5" fill="#fff5ee" />
           <line
             x1="41"
@@ -163,9 +163,9 @@ export const BlackSlime = React.memo(function BlackSlime({
             strokeLinecap="round"
           />
 
-          <circle cx="72" cy="61" r="6" fill="#b45309" stroke="#09090b" strokeWidth="2.2" />
+          <circle cx="72" cy="61" r="6" fill="#e4e4e7" stroke="#09090b" strokeWidth="2.2" />
           <circle cx="71.2" cy="61" r="2.2" fill="#111114" />
-          <circle cx="73.5" cy="59.8" r="1.4" fill="#fcd34d" />
+          <circle cx="73.5" cy="59.8" r="1.4" fill="#ffffff" />
           <rect x="65" y="54" width="14" height="5" fill="#fff5ee" />
           <line
             x1="65"
@@ -198,9 +198,9 @@ export const BlackSlime = React.memo(function BlackSlime({
             />
           )}
 
-          {/* Glossy obsidian chest orb with dark amber highlight */}
-          <circle cx="60" cy="85" r="7.5" fill="#09090b" stroke="#b45309" strokeWidth="2" />
-          <circle cx="57.5" cy="82.5" r="2.3" fill="#f59e0b" fillOpacity="0.95" />
+          {/* Glossy obsidian chest orb with soft white highlight */}
+          <circle cx="60" cy="85" r="7.5" fill="#09090b" stroke="#e4e4e7" strokeWidth="1.8" />
+          <circle cx="57.5" cy="82.5" r="2.3" fill="#f4f4f5" fillOpacity="0.95" />
 
           {/* Chibi hands: left reaches out with tar, right holds coiled sticky tar */}
           <circle
