@@ -163,37 +163,3 @@ export function playSlimeVoice(
     osc.stop(end + 0.015);
   }
 }
-
-/** Deep eerie low synth rumble for Black */
-export function playBlackVoice(syllables = 2) {
-  if (!soundEnabled) return;
-  const ctx = getAudioContext();
-  if (!ctx || ctx.state !== "running") return;
-
-  const now = ctx.currentTime;
-  for (let i = 0; i < syllables; i++) {
-    const start = now + i * 0.14;
-    const end = start + 0.11;
-    const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(115 - i * 14, start);
-    osc.frequency.exponentialRampToValueAtTime(72, end);
-
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(340, start);
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.linearRampToValueAtTime(0.08, start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, end);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(start);
-    osc.stop(end + 0.02);
-  }
-}

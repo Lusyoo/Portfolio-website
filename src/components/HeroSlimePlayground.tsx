@@ -4,18 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { SlimeId } from "@/types/portfolio";
 import { SLIME_ORDER } from "@/lib/slimes";
-import { playBlackVoice, playSlimeVoice } from "@/lib/slimeVoice";
+import { playSlimeVoice } from "@/lib/slimeVoice";
 import { SlimeAvatar, type SlimeAction } from "@/components/slimes/SlimeAvatar";
-import { BlackSlime } from "@/components/slimes/BlackSlime";
-import { BattleFxCanvas, type BattleForces } from "@/components/slimes/BattleFxCanvas";
 
-type PlaygroundPhase =
-  | "roam"
-  | "clash"
-  | "tar_tie"
-  | "dragging"
-  | "captured"
-  | "moss_eating";
+type PlaygroundPhase = "hidden" | "entering" | "roam" | "exiting";
 
 interface ActorState {
   id: SlimeId;
@@ -29,10 +21,10 @@ interface ActorState {
 }
 
 const SPEED_BY_SLIME: Record<SlimeId, number> = {
-  recruiter: 12, // Pip: graceful ballerina dance
+  recruiter: 12, // Prep: graceful ballerina dance
   engineer: 6.5, // Hex: cold, unhurried walk
   client: 14,    // Sol: crisp professional jog
-  curious: 23,   // Moss: turbo Naruto sprint
+  curious: 20,   // Moss: turbo Naruto sprint
 };
 
 // Subtle depth lanes so faster slimes cleanly overtake slower ones
@@ -48,42 +40,42 @@ const pick = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
 const INITIAL_ACTORS: Record<SlimeId, ActorState> = {
   recruiter: {
     id: "recruiter",
-    x: 20,
+    x: 112,
     vx: 0,
-    facing: 1,
-    action: "spin",
+    facing: -1,
+    action: "run",
     timer: 2.6,
-    pop: "TRA-LA!",
+    pop: null,
     targetId: null,
   },
   engineer: {
     id: "engineer",
-    x: 44,
+    x: 116,
     vx: 0,
-    facing: 1,
-    action: "inspect",
+    facing: -1,
+    action: "run",
     timer: 3.2,
-    pop: "FIXING CSS...",
+    pop: null,
     targetId: null,
   },
   client: {
     id: "client",
-    x: 68,
+    x: 120,
     vx: 0,
     facing: -1,
-    action: "supervise",
+    action: "run",
     timer: 3.0,
-    pop: "NOTED.",
+    pop: null,
     targetId: null,
   },
   curious: {
     id: "curious",
-    x: 84,
+    x: 106,
     vx: 0,
     facing: -1,
     action: "play",
     timer: 2.2,
-    pop: "BOING!",
+    pop: null,
     targetId: null,
   },
 };
@@ -121,22 +113,14 @@ export function HeroSlimePlayground() {
     client: null,
     curious: null,
   });
-  const blackRef = useRef<HTMLDivElement | null>(null);
-  const tarRopeRef = useRef<HTMLDivElement | null>(null);
 
-  const [phase, setPhase] = useState<PlaygroundPhase>("roam");
-  const phaseRef = useRef<PlaygroundPhase>("roam");
+  const [phase, setPhase] = useState<PlaygroundPhase>("hidden");
+  const phaseRef = useRef<PlaygroundPhase>("hidden");
   const phaseTimerRef = useRef<number>(0);
-  const blackXRef = useRef<number>(92);
   const startLoopRef = useRef<(() => void) | null>(null);
-  const forcesRef = useRef<BattleForces>({
-    offsetX: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
-    offsetY: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
-    boosts: { recruiter: 0, engineer: 0, client: 0, curious: 0 },
-  });
-  const [blackHovered, setBlackHovered] = useState(false);
+  const [mossHovered, setMossHovered] = useState(false);
 
-  // React state ONLY stores discrete UI props (action, facing, pop) — never 60fps x position!
+  // React state ONLY stores discrete UI props (action, facing, pop) - never 60fps x position
   const [uiActors, setUiActors] = useState<
     Record<SlimeId, { action: SlimeAction; facing: 1 | -1; pop: string | null }>
   >(() => ({
@@ -163,142 +147,121 @@ export function HeroSlimePlayground() {
     let last = performance.now();
 
     const applyPositions = () => {
-      let minX = 100;
-      const forces = forcesRef.current;
       for (const id of SLIME_ORDER) {
         const el = elRefs.current[id];
-        const x = actorsRef.current[id].x;
-        if (x < minX) minX = x;
         if (el) {
-          const ox = phaseRef.current === "clash" ? forces.offsetX[id] : 0;
-          const oy = phaseRef.current === "clash" ? forces.offsetY[id] : 0;
-          el.style.transform = `translate3d(calc(${x}vw - 50% + ${ox}px), ${oy}px, 0)`;
+          el.style.transform = `translate3d(calc(${actorsRef.current[id].x}vw - 50%), 0, 0)`;
         }
-      }
-      if (blackRef.current) {
-        blackRef.current.style.transform = `translate3d(calc(${blackXRef.current}vw - 50%), 0, 0)`;
-      }
-      if (tarRopeRef.current) {
-        const startX = Math.max(-10, minX);
-        const endX = Math.min(118, blackXRef.current);
-        const width = Math.max(0, endX - startX);
-        tarRopeRef.current.style.left = `${startX}vw`;
-        tarRopeRef.current.style.width = `${width}vw`;
       }
     };
 
     applyPositions();
 
     const tick = (now: number) => {
+      const currentPhase = phaseRef.current;
+      // Stay completely idle while hidden (0% CPU)
+      if (currentPhase === "hidden") {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       interactCooldownRef.current = Math.max(0, interactCooldownRef.current - dt);
 
       const next = actorsRef.current;
       let uiChanged = false;
-      const currentPhase = phaseRef.current;
 
-      // Snapshot discrete UI fields before updating
+      // Entering: Moss hops out first, Prep/Hex/Sol run in right behind him
+      if (currentPhase === "entering") {
+        phaseTimerRef.current -= dt;
+        next.curious.x += (76 - next.curious.x) * Math.min(1, dt * 4.8);
+        if (phaseTimerRef.current < 0.95) {
+          next.client.x += (60 - next.client.x) * Math.min(1, dt * 4.2);
+          next.engineer.x += (42 - next.engineer.x) * Math.min(1, dt * 4.0);
+          next.recruiter.x += (22 - next.recruiter.x) * Math.min(1, dt * 3.8);
+        }
+        applyPositions();
+
+        if (phaseTimerRef.current <= 0) {
+          phaseRef.current = "roam";
+          setPhase("roam");
+
+          next.recruiter.action = "spin";
+          next.recruiter.vx = 0;
+          next.recruiter.facing = 1;
+          next.recruiter.timer = 2.4;
+          next.recruiter.pop = "TRA-LA!";
+
+          next.engineer.action = "inspect";
+          next.engineer.vx = 0;
+          next.engineer.facing = 1;
+          next.engineer.timer = 3.0;
+          next.engineer.pop = "FIXING CSS...";
+
+          next.client.action = "supervise";
+          next.client.vx = 0;
+          next.client.facing = -1;
+          next.client.timer = 2.8;
+          next.client.pop = "NOTED.";
+
+          next.curious.action = "play";
+          next.curious.vx = 0;
+          next.curious.facing = -1;
+          next.curious.timer = 2.1;
+          next.curious.pop = "BOING!";
+
+          setUiActors({
+            recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: next.recruiter.pop },
+            engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: next.engineer.pop },
+            client: { action: next.client.action, facing: next.client.facing, pop: next.client.pop },
+            curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
+          });
+        }
+
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
+      // Exiting: all 4 slimes scurry off to the right edge, then Moss peeks back out
+      if (currentPhase === "exiting") {
+        const exitSpeed = 58; // vw/sec
+        let allOffscreen = true;
+        for (const id of SLIME_ORDER) {
+          next[id].x += exitSpeed * dt;
+          if (next[id].x < 110) allOffscreen = false;
+        }
+        applyPositions();
+
+        if (allOffscreen) {
+          phaseRef.current = "hidden";
+          setPhase("hidden");
+          for (const id of SLIME_ORDER) {
+            next[id].pop = null;
+          }
+          setUiActors({
+            recruiter: { action: "run", facing: -1, pop: null },
+            engineer: { action: "run", facing: -1, pop: null },
+            client: { action: "run", facing: -1, pop: null },
+            curious: { action: "play", facing: -1, pop: null },
+          });
+          rafId = 0;
+          return;
+        }
+
+        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+        else rafId = 0;
+        return;
+      }
+
+      // Snapshot discrete UI fields before updating roam state
       const prevUi: Record<SlimeId, { action: SlimeAction; facing: 1 | -1; pop: string | null }> = {
         recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: next.recruiter.pop },
         engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: next.engineer.pop },
         client: { action: next.client.action, facing: next.client.facing, pop: next.client.pop },
         curious: { action: next.curious.action, facing: next.curious.facing, pop: next.curious.pop },
       };
-
-      // Handle Black clash, symbiote web tie-up, drag & Moss-eating scripted phases
-      if (currentPhase === "clash") {
-        phaseTimerRef.current -= dt;
-        // Black glides smoothly into menacing position at x=87%
-        blackXRef.current += (87 - blackXRef.current) * Math.min(1, dt * 7);
-        applyPositions();
-        if (phaseTimerRef.current <= 0) {
-          phaseRef.current = "tar_tie";
-          phaseTimerRef.current = 1.05;
-          setPhase("tar_tie");
-          playBlackVoice(2);
-          setUiActors({
-            recruiter: { action: "stumble", facing: 1, pop: "MY SHIELD!!" },
-            engineer: { action: "mad", facing: 1, pop: "TOO STRONG!!" },
-            client: { action: "stumble", facing: 1, pop: "OVERWHELMED!!" },
-            curious: { action: "play", facing: 1, pop: "OOOOH STICKY!!" },
-          });
-        }
-        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
-        else rafId = 0;
-        return;
-      }
-
-      if (currentPhase === "tar_tie") {
-        phaseTimerRef.current -= dt;
-        blackXRef.current += (88 - blackXRef.current) * Math.min(1, dt * 8);
-        if (phaseTimerRef.current <= 0) {
-          phaseRef.current = "dragging";
-          setPhase("dragging");
-          playBlackVoice(1);
-        }
-        applyPositions();
-        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
-        else rafId = 0;
-        return;
-      }
-
-      if (currentPhase === "dragging") {
-        const dragSpeed = 48; // vw/sec pulling everyone off to the right
-        blackXRef.current += dragSpeed * dt;
-        let allOffscreen = blackXRef.current > 114;
-        for (const id of SLIME_ORDER) {
-          next[id].x += dragSpeed * dt;
-          if (next[id].x < 112) allOffscreen = false;
-        }
-        applyPositions();
-        if (allOffscreen) {
-          phaseRef.current = "captured";
-          setPhase("captured");
-        }
-        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
-        else rafId = 0;
-        return;
-      }
-
-      if (currentPhase === "captured") {
-        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
-        else rafId = 0;
-        return;
-      }
-
-      if (currentPhase === "moss_eating") {
-        phaseTimerRef.current -= dt;
-        // Moss hops in from right edge chewing tar; others follow behind
-        next.curious.x += (62 - next.curious.x) * Math.min(1, dt * 4.5);
-        if (phaseTimerRef.current < 0.85) {
-          next.recruiter.x += (22 - next.recruiter.x) * Math.min(1, dt * 4);
-          next.engineer.x += (42 - next.engineer.x) * Math.min(1, dt * 4);
-          next.client.x += (80 - next.client.x) * Math.min(1, dt * 4);
-        }
-        applyPositions();
-        if (phaseTimerRef.current <= 0) {
-          phaseRef.current = "roam";
-          setPhase("roam");
-          for (const id of SLIME_ORDER) {
-            next[id].action = "run";
-            const dir = Math.random() > 0.5 ? 1 : -1;
-            next[id].vx = dir * SPEED_BY_SLIME[id];
-            next[id].facing = dir;
-            next[id].timer = 2.0 + Math.random() * 1.5;
-            next[id].pop = null;
-          }
-          setUiActors({
-            recruiter: { action: next.recruiter.action, facing: next.recruiter.facing, pop: "FREE!!" },
-            engineer: { action: next.engineer.action, facing: next.engineer.facing, pop: "NEVER AGAIN." },
-            client: { action: next.client.action, facing: next.client.facing, pop: "BACK TO WORK." },
-            curious: { action: next.curious.action, facing: next.curious.facing, pop: "YUMMY!" },
-          });
-        }
-        if (isVisible && !document.hidden) rafId = requestAnimationFrame(tick);
-        else rafId = 0;
-        return;
-      }
 
       for (const id of SLIME_ORDER) {
         const a = next[id];
@@ -313,9 +276,7 @@ export function HeroSlimePlayground() {
               a.vx = dir * SPEED_BY_SLIME[id];
               a.facing = dir;
             } else {
-              // Arrived near target! Trigger a slime-to-slime interaction!
               if (id === "recruiter" && target.id === "curious" && target.action === "cry") {
-                // Prep comforts crying Moss!
                 a.action = "cheer";
                 a.vx = 0;
                 a.timer = 2.0;
@@ -326,7 +287,6 @@ export function HeroSlimePlayground() {
                 target.timer = 2.4;
                 target.pop = "HEHE!";
               } else if (id === "client" && target.id === "engineer") {
-                // Sol checks in on Hex and documents progress!
                 a.action = "supervise";
                 a.vx = 0;
                 a.facing = target.x >= a.x ? 1 : -1;
@@ -338,7 +298,6 @@ export function HeroSlimePlayground() {
                   target.pop = pick(HEX_REPLY_LINES);
                 }
               } else {
-                // Otherwise overtake smoothly past the target
                 a.targetId = null;
               }
             }
@@ -346,7 +305,6 @@ export function HeroSlimePlayground() {
 
           a.x += a.vx * dt;
 
-          // Pass cleanly through device edges and wrap around!
           if (a.x > 108) {
             a.x = -8;
           } else if (a.x < -8) {
@@ -354,7 +312,6 @@ export function HeroSlimePlayground() {
           }
         }
 
-        // State transitions when timer expires
         if (a.timer <= 0) {
           const onScreen = a.x > 12 && a.x < 88;
 
@@ -363,7 +320,6 @@ export function HeroSlimePlayground() {
               a.action = "cry";
               a.timer = 2.6;
               a.pop = "WAAH!";
-              // Pip notices Moss crying and rushes over to comfort him!
               if (next.recruiter.action !== "stumble") {
                 next.recruiter.action = "run";
                 next.recruiter.targetId = "curious";
@@ -390,11 +346,9 @@ export function HeroSlimePlayground() {
             a.timer = 2.8 + Math.random() * 1.8;
             a.pop = null;
           } else {
-            // Personality-specific next activity!
             const roll = Math.random();
 
             if (id === "recruiter") {
-              // Prep: ballerina spin, dance-run, or cheer
               if (onScreen && roll < 0.45) {
                 a.action = "spin";
                 a.vx = 0;
@@ -411,7 +365,6 @@ export function HeroSlimePlayground() {
                 a.pop = Math.random() < 0.35 ? pick(PREP_RUN_LINES) : null;
               }
             } else if (id === "engineer") {
-              // Hex: stops to inspect/fix random website spots, or walks coldly to next spot
               if (onScreen && roll < 0.52) {
                 a.action = "inspect";
                 a.vx = 0;
@@ -428,7 +381,6 @@ export function HeroSlimePlayground() {
                 a.pop = null;
               }
             } else if (id === "client") {
-              // Sol: supervises with clipboard, walks over to check on Hex, or jogs professionally
               if (onScreen && roll < 0.45) {
                 a.action = "supervise";
                 a.vx = 0;
@@ -451,7 +403,6 @@ export function HeroSlimePlayground() {
                 a.pop = null;
               }
             } else {
-              // Moss: mixes playing with his orb, Naruto bursts, and occasionally tripping!
               if (onScreen && roll < 0.42) {
                 a.action = "play";
                 a.vx = 0;
@@ -478,14 +429,13 @@ export function HeroSlimePlayground() {
         }
       }
 
-      // Live slime-to-slime pass-by interactions (while still overtaking cleanly!)
+      // Live slime-to-slime pass-by interactions
       if (interactCooldownRef.current <= 0) {
         const moss = next.curious;
         const hex = next.engineer;
-        const pip = next.recruiter;
+        const prep = next.recruiter;
         const sol = next.client;
 
-        // 1. Moss Naruto-sprints right past Hex while Hex is inspecting -> Hex gets mad!
         if (
           moss.action === "run" &&
           moss.x > 10 &&
@@ -504,11 +454,9 @@ export function HeroSlimePlayground() {
             moss.timer = 0.85;
             moss.pop = "OOPS!";
           }
-        }
-        // 2. Pip spins right next to Moss -> Moss joins in happily!
-        else if (
-          pip.action === "spin" &&
-          Math.abs(pip.x - moss.x) < 12 &&
+        } else if (
+          prep.action === "spin" &&
+          Math.abs(prep.x - moss.x) < 12 &&
           moss.action !== "cry" &&
           moss.action !== "stumble"
         ) {
@@ -517,9 +465,7 @@ export function HeroSlimePlayground() {
           moss.vx = 0;
           moss.timer = 2.0;
           moss.pop = "WOO!";
-        }
-        // 3. Sol supervises right near Moss when Moss is running wild -> Sol scolds politely!
-        else if (
+        } else if (
           sol.action === "supervise" &&
           moss.action === "run" &&
           Math.abs(sol.x - moss.x) < 8
@@ -530,10 +476,8 @@ export function HeroSlimePlayground() {
         }
       }
 
-      // Apply GPU transform directly (zero React re-renders for movement!)
       applyPositions();
 
-      // Only trigger a React update when action, facing, or speech bubble actually changed
       for (const id of SLIME_ORDER) {
         if (
           prevUi[id].action !== next[id].action ||
@@ -562,7 +506,7 @@ export function HeroSlimePlayground() {
     };
 
     const start = () => {
-      if (rafId === 0 && isVisible && !document.hidden) {
+      if (rafId === 0 && isVisible && !document.hidden && phaseRef.current !== "hidden") {
         last = performance.now();
         rafId = requestAnimationFrame(tick);
       }
@@ -592,8 +536,6 @@ export function HeroSlimePlayground() {
     };
     document.addEventListener("visibilitychange", onVisibility);
 
-    start();
-
     return () => {
       stop();
       observer.disconnect();
@@ -601,67 +543,61 @@ export function HeroSlimePlayground() {
     };
   }, []);
 
-  const handleCallBlack = () => {
-    if (phaseRef.current !== "roam") return;
-    playBlackVoice(2);
-    playSlimeVoice("engineer", 2, "soft");
-    setBlackHovered(false);
+  const handleLetOut = () => {
+    if (phaseRef.current !== "hidden") return;
+    playSlimeVoice("curious", 4);
+    setMossHovered(false);
 
-    // Line the 4 slimes up cleanly on the left/center so they visibly fight back together
-    const slots = [14, 30, 46, 62];
-    SLIME_ORDER.forEach((id, i) => {
-      const a = actorsRef.current[id];
-      a.x = slots[i];
-      a.vx = 0;
-      a.targetId = null;
-      a.facing = 1;
-      a.action = id === "engineer" ? "mad" : "cheer";
-    });
+    // Stage Moss at the right edge leading the others out
+    actorsRef.current.curious.x = 95;
+    actorsRef.current.client.x = 108;
+    actorsRef.current.engineer.x = 114;
+    actorsRef.current.recruiter.x = 120;
 
-    blackXRef.current = 98;
-    phaseTimerRef.current = 2.65;
-    phaseRef.current = "clash";
-    setPhase("clash");
+    for (const id of SLIME_ORDER) {
+      actorsRef.current[id].vx = 0;
+      actorsRef.current[id].targetId = null;
+      actorsRef.current[id].facing = -1;
+      actorsRef.current[id].action = id === "curious" ? "play" : "run";
+    }
+
+    phaseTimerRef.current = 1.25;
+    phaseRef.current = "entering";
+    setPhase("entering");
     startLoopRef.current?.();
 
     setUiActors({
-      recruiter: { action: "cheer", facing: 1, pop: "CURLY SHIELD!!" },
-      engineer: { action: "mad", facing: 1, pop: "IT REGENERATES?!" },
-      client: { action: "cheer", facing: 1, pop: "STICKY BARRIER!!" },
-      curious: { action: "play", facing: 1, pop: "TENTACLE FIGHT!!" },
+      recruiter: { action: "run", facing: -1, pop: "COMING!!" },
+      engineer: { action: "run", facing: -1, pop: "FINE..." },
+      client: { action: "run", facing: -1, pop: "ON DUTY." },
+      curious: { action: "play", facing: -1, pop: "WOO!! FREE!!" },
     });
   };
 
-  const handleMossEatTar = () => {
-    if (phaseRef.current !== "captured") return;
-    playSlimeVoice("curious", 4);
+  const handleHideSlimes = () => {
+    if (phaseRef.current !== "roam") return;
+    playSlimeVoice("curious", 2, "soft");
 
-    // Position Moss at the right edge ready to chomp in, others right behind
-    actorsRef.current.curious.x = 96;
-    actorsRef.current.recruiter.x = 112;
-    actorsRef.current.engineer.x = 116;
-    actorsRef.current.client.x = 120;
+    for (const id of SLIME_ORDER) {
+      actorsRef.current[id].vx = 0;
+      actorsRef.current[id].targetId = null;
+      actorsRef.current[id].facing = 1;
+      actorsRef.current[id].action = "run";
+    }
 
-    phaseTimerRef.current = 1.55;
-    phaseRef.current = "moss_eating";
-    setPhase("moss_eating");
+    phaseRef.current = "exiting";
+    setPhase("exiting");
     startLoopRef.current?.();
 
     setUiActors({
-      recruiter: { action: "cheer", facing: -1, pop: "GO MOSS!!" },
-      engineer: { action: "run", facing: -1, pop: "FINALLY..." },
-      client: { action: "run", facing: -1, pop: "RESUMING..." },
-      curious: { action: "play", facing: -1, pop: "NOM NOM NOM!!" },
+      recruiter: { action: "run", facing: 1, pop: "BYE-BYE!" },
+      engineer: { action: "run", facing: 1, pop: "BACK TO WORK." },
+      client: { action: "run", facing: 1, pop: "PACKING UP." },
+      curious: { action: "run", facing: 1, pop: "RETREAT!!" },
     });
   };
 
   const handleMeddle = (id: SlimeId) => {
-    // Interactive clash boost: clicking a slime during clash supercharges their defense!
-    if (phaseRef.current === "clash") {
-      playSlimeVoice(id, 2);
-      forcesRef.current.boosts[id] = 1;
-      return;
-    }
     if (phaseRef.current !== "roam") return;
     playSlimeVoice(id, 3);
     const clicked = actorsRef.current[id];
@@ -686,42 +622,12 @@ export function HeroSlimePlayground() {
     }));
   };
 
-  const isTarred = phase === "tar_tie" || phase === "dragging";
-  const isBattle = phase === "clash" || isTarred;
-  const showFxCanvas = isBattle || phase === "moss_eating";
-
   return (
-    <motion.div
+    <div
       ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
-      animate={
-        phase === "tar_tie"
-          ? { x: [0, -5, 5, -3, 3, 0], y: [0, 2, -2, 1, 0] }
-          : { x: 0, y: 0 }
-      }
-      transition={{ duration: 0.36 }}
-      className="relative left-1/2 isolate z-0 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
+      className="relative left-1/2 isolate z-0 h-24 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-28"
     >
-      {/* Live 60fps Canvas Battle FX: Kraken tentacles, Hex katana chops, Prep curly dome, Sol sticky shield, Moss tentacles */}
-      {phase !== "roam" && phase !== "captured" && (
-        <BattleFxCanvas
-          phase={phase}
-          forcesRef={forcesRef}
-          getPositions={() => ({
-            slimes: {
-              recruiter: actorsRef.current.recruiter.x,
-              engineer: actorsRef.current.engineer.x,
-              client: actorsRef.current.client.x,
-              curious: actorsRef.current.curious.x,
-            },
-            blackX: blackXRef.current,
-          })}
-        />
-      )}
-
-      {/* Hidden ref anchor kept for tarRopeRef compatibility */}
-      <div ref={tarRopeRef} className="hidden" aria-hidden="true" />
-
       {SLIME_ORDER.map((id) => {
         const actor = uiActors[id];
         const lane = DEPTH_LANE[id];
@@ -739,11 +645,11 @@ export function HeroSlimePlayground() {
               transform: `translate3d(calc(${INITIAL_ACTORS[id].x}vw - 50%), 0, 0)`,
             }}
             className={`absolute flex flex-col items-center ${
-              phase === "captured" ? "opacity-0 pointer-events-none" : ""
+              phase === "hidden" ? "opacity-0 pointer-events-none" : ""
             }`}
           >
             <AnimatePresence>
-              {actor.pop && (
+              {actor.pop && phase !== "hidden" && (
                 <motion.span
                   key={`${id}-${actor.pop}`}
                   initial={{ opacity: 0, y: 4, scale: 0.7 }}
@@ -770,132 +676,71 @@ export function HeroSlimePlayground() {
         );
       })}
 
-      {/* Black peeking from the right edge during roam */}
+      {/* Hidden state: Moss peeking playfully from the right edge to invite the slimes out */}
       <AnimatePresence>
-        {phase === "roam" && (
+        {phase === "hidden" && (
           <motion.button
-            key="black-peeker"
+            key="moss-peeker"
             type="button"
-            onClick={handleCallBlack}
-            onMouseEnter={() => setBlackHovered(true)}
-            onMouseLeave={() => setBlackHovered(false)}
-            aria-label="Call Black to tie up the slimes in tar"
-            initial={{ x: 40, opacity: 0 }}
+            onClick={handleLetOut}
+            onMouseEnter={() => setMossHovered(true)}
+            onMouseLeave={() => setMossHovered(false)}
+            aria-label="Let the slimes out to play"
+            initial={{ x: 48, opacity: 0 }}
             animate={{
-              x: blackHovered ? -2 : 12,
+              x: mossHovered ? 0 : 14,
               opacity: 1,
-              rotate: blackHovered ? -4 : -9,
+              rotate: mossHovered ? -5 : -11,
             }}
             exit={{ x: 48, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
             className="group absolute bottom-1 right-2 z-[50] flex cursor-pointer flex-col items-end p-1 focus:outline-none sm:right-3"
           >
             <AnimatePresence>
-              {blackHovered && (
+              {mossHovered && (
                 <motion.span
                   initial={{ opacity: 0, y: 4, scale: 0.85 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 2, scale: 0.9 }}
                   transition={{ duration: 0.14 }}
-                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-zinc-100 shadow-[2px_2px_0_#111114] dark:border-zinc-200/70"
+                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-emerald-700 shadow-[2px_2px_0_#111114] dark:border-emerald-400/80 dark:bg-zinc-900 dark:text-[#4ef0a8]"
                 >
-                  Call Black?
+                  Psst... let us out?
                 </motion.span>
               )}
             </AnimatePresence>
             <div className="scale-[0.82] origin-bottom-right sm:scale-100">
-              <BlackSlime size={68} pose="peek" />
-            </div>
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Black levitating during clash, Kraken constriction, and dragging off right */}
-      {isBattle && (
-        <div
-          ref={blackRef}
-          style={{
-            left: 0,
-            bottom: "4px",
-            zIndex: 48,
-            willChange: "transform",
-            transform: `translate3d(calc(${blackXRef.current}vw - 50%), 0, 0)`,
-          }}
-          className="pointer-events-none absolute flex flex-col items-center"
-        >
-          <span className="mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-zinc-950 px-2 py-0.5 font-mono text-[10px] font-black text-zinc-100 shadow-[2px_2px_0_#111114] dark:border-zinc-200/70">
-            {phase === "clash"
-              ? "FUTILE."
-              : phase === "tar_tie"
-              ? "GOTCHA."
-              : "COMING WITH ME."}
-          </span>
-          <div className="scale-[0.82] origin-bottom sm:scale-100">
-            <BlackSlime size={74} pose={phase === "dragging" ? "drag" : "grab"} />
-          </div>
-        </div>
-      )}
-
-      {/* Captured state: Moss peeking & struggling on the right edge in Black's spot — click Moss to chomp free! */}
-      <AnimatePresence>
-        {phase === "captured" && (
-          <motion.button
-            key="moss-struggling-peeker"
-            type="button"
-            onClick={handleMossEatTar}
-            aria-label="Help Moss chomp through the black tar to free the slimes"
-            initial={{ x: 44, opacity: 0 }}
-            animate={{
-              x: [14, 6, 16, 8, 14],
-              y: [0, -3, 1, -2, 0],
-              rotate: [-6, -13, -4, -11, -6],
-              opacity: 1,
-            }}
-            exit={{ x: 48, opacity: 0 }}
-            transition={{
-              x: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
-              y: { duration: 0.65, repeat: Infinity, ease: "easeInOut" },
-              rotate: { duration: 0.9, repeat: Infinity, ease: "easeInOut" },
-              opacity: { duration: 0.25 },
-            }}
-            className="group absolute bottom-1 right-2 z-[50] flex cursor-pointer flex-col items-end p-1 focus:outline-none sm:right-3"
-          >
-            <span className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-emerald-700 shadow-[2px_2px_0_#111114] transition group-hover:scale-105 dark:border-emerald-400/80 dark:bg-zinc-900 dark:text-[#4ef0a8]">
-              <span className="group-hover:hidden">HELP!! (TAP ME!)</span>
-              <span className="hidden group-hover:inline">CHOMP THE TAR!!</span>
-            </span>
-
-            <div className="relative scale-[0.82] origin-bottom-right sm:scale-100">
               <SlimeAvatar
                 slimeId="curious"
-                size={70}
-                action="stumble"
+                size={68}
+                action="play"
                 facing={-1}
                 interactive={false}
               />
-              {/* Pure-black Kraken tentacle coiled around Moss pulling him right */}
-              <svg
-                viewBox="0 0 84 72"
-                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 44 Q36 52 56 42 Q70 36 86 44 L86 52 Q68 46 54 51 Q34 59 14 51 Z"
-                  fill="#050507"
-                  stroke="#222228"
-                  strokeWidth="1.2"
-                />
-                <path
-                  d="M20 55 Q38 49 58 56 Q72 60 86 56 L86 63 Q70 67 54 62 Q36 57 18 61 Z"
-                  fill="#050507"
-                  stroke="#222228"
-                  strokeWidth="1.2"
-                />
-              </svg>
             </div>
           </motion.button>
         )}
       </AnimatePresence>
-    </motion.div>
+
+      {/* Roam state: subtle right-edge pill to send the slimes back inside */}
+      <AnimatePresence>
+        {phase === "roam" && (
+          <motion.button
+            key="hide-slimes-pill"
+            type="button"
+            onClick={handleHideSlimes}
+            aria-label="Hide the roaming slimes"
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 16 }}
+            transition={{ duration: 0.2 }}
+            className="absolute bottom-3 right-3 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-300/90 bg-white/85 px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700 shadow-sm backdrop-blur-sm transition hover:border-emerald-500/60 hover:text-zinc-950 dark:border-white/15 dark:bg-zinc-900/85 dark:text-zinc-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:right-4"
+          >
+            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>Hide slimes</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
