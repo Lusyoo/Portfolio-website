@@ -747,23 +747,28 @@ export function HeroSlimePlayground() {
         )}
       </AnimatePresence>
 
-      {/* Roam state: comic speech stamp docked cleanly above the walking lane on top-right */}
+      {/* Roam state: comic speech stamp docked cleanly above the walking lane on top-right.
+          On mobile, tucked 70% off the right edge (showing "zZz") and slides fully out on hover. */}
       <AnimatePresence>
         {phase === "roam" && (
-          <motion.button
+          <motion.div
             key="hide-slimes-stamp"
-            type="button"
-            onClick={handleHideSlimes}
-            aria-label="Send the roaming slimes back inside"
-            initial={{ opacity: 0, y: -4, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.9 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="absolute top-0 right-4 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-2 active:translate-y-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:right-6 sm:px-2.5 sm:py-1 sm:text-[11px]"
+            className="absolute top-0 right-0 z-[50] sm:right-6"
           >
-            <span>zZz</span>
-            <span>NAP TIME!</span>
-          </motion.button>
+            <button
+              type="button"
+              onClick={handleHideSlimes}
+              aria-label="Send the roaming slimes back inside"
+              className="inline-flex translate-x-[70%] cursor-pointer items-center gap-1.5 rounded-l-md border-2 border-r-0 border-zinc-900 bg-white px-2.5 py-0.5 font-mono text-[10px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-200 ease-out hover:translate-x-0 focus-visible:translate-x-0 active:translate-x-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:translate-x-0 sm:rounded-md sm:border-r-2 sm:py-1 sm:text-[11px] sm:hover:-translate-y-0.5 sm:hover:-rotate-2 sm:active:translate-y-0"
+            >
+              <span>zZz</span>
+              <span>NAP TIME!</span>
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
