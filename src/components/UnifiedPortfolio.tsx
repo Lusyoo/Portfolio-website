@@ -265,8 +265,8 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                   }
                   className={`cursor-pointer rounded-3xl border p-5 transition-all duration-300 ease-out sm:cursor-default sm:p-7 ${
                     isSelected
-                      ? "border-pink-400/60 bg-pink-500/[0.05] dark:border-pink-400/45"
-                      : "border-zinc-200/80 bg-zinc-50/40 hover:border-pink-400/40 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-pink-400/35"
+                      ? "border-zinc-400/80 bg-zinc-100/70 dark:border-white/30 dark:bg-white/[0.04]"
+                      : "border-zinc-200/80 bg-zinc-50/40 hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30"
                   }`}
                 >
                   <div className="space-y-4">
@@ -503,7 +503,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                     setActiveProject(project);
                   }
                 }}
-                className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-50/40 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#4b6cb7]/60 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-[#7aa2f7]/55"
+                className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-zinc-200/80 bg-zinc-50/40 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30"
               >
                 {/* Project Preview Image */}
                 {PROJECT_MEDIA[project.id] && (() => {
@@ -613,7 +613,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                   onClick={() =>
                     setMossHoverLine((prev) => (prev === line ? null : line))
                   }
-                  className="flex cursor-pointer items-start gap-4 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:border-emerald-400/50 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-emerald-400/40 sm:cursor-default sm:p-7"
+                  className="flex cursor-pointer items-start gap-4 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30 sm:cursor-default sm:p-7"
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
