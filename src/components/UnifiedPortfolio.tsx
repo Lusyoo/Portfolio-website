@@ -115,7 +115,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
       {/* <SlimeLoader /> */}
       <SlimeCouncilBar ownerName={data.owner.name} />
 
-      <main className="mx-auto max-w-5xl space-y-28 px-6 pb-28 pt-6 sm:space-y-36 sm:px-8 sm:pb-32 lg:space-y-44 lg:px-10 lg:pb-36 lg:pt-8">
+      <main className="mx-auto max-w-5xl space-y-16 px-6 pb-20 pt-6 sm:space-y-24 sm:px-8 sm:pb-24 lg:space-y-28 lg:px-10 lg:pb-28 lg:pt-8">
         {/* ============================================================
             HERO — Direct, Minimalist Above-the-Fold
            ============================================================ */}
