@@ -3,10 +3,10 @@
 import React from "react";
 
 export const HOBBY_BADGE_STYLES = [
-  "border-emerald-400/30 bg-emerald-500/12",
-  "border-pink-400/30 bg-pink-500/12",
-  "border-amber-400/30 bg-amber-500/12",
-  "border-violet-400/30 bg-violet-500/12",
+  "border-zinc-200/80 bg-zinc-100/80 dark:border-white/10 dark:bg-white/[0.04]",
+  "border-zinc-200/80 bg-zinc-100/80 dark:border-white/10 dark:bg-white/[0.04]",
+  "border-zinc-200/80 bg-zinc-100/80 dark:border-white/10 dark:bg-white/[0.04]",
+  "border-zinc-200/80 bg-zinc-100/80 dark:border-white/10 dark:bg-white/[0.04]",
 ];
 
 export function HobbyIcon({

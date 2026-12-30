@@ -205,7 +205,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         <section id="pip" className="scroll-mt-24 space-y-9 sm:space-y-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-400">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
                 Experience
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
@@ -235,8 +235,8 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                   }
                   className={`cursor-pointer space-y-1 p-5 transition-colors duration-300 ease-out sm:cursor-default sm:p-6 ${
                     isSelected
-                      ? "bg-pink-500/[0.08]"
-                      : "hover:bg-pink-500/[0.05]"
+                      ? "bg-zinc-200/60 dark:bg-white/[0.06]"
+                      : "hover:bg-zinc-100/80 dark:hover:bg-white/[0.04]"
                   }`}
                 >
                   <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
@@ -292,7 +292,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                         <li key={b} className="flex items-start gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pink-500/70 dark:bg-pink-400/70"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-400 dark:bg-zinc-500"
                           />
                           <span>{b}</span>
                         </li>
@@ -311,7 +311,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         <section id="hex" className="scroll-mt-24 space-y-9 sm:space-y-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4b6cb7] dark:text-[#7aa2f7]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
                 Projects
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
@@ -400,7 +400,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                       <div className="space-y-5 p-6">
                         {/* Top Meta */}
                         <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                          <span className="font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
+                          <span className="font-semibold text-zinc-900 dark:text-white">
                             {currentProj.variants.engineer.badge}
                           </span>
                           <span className="shrink-0 text-zinc-400 dark:text-zinc-500">
@@ -420,7 +420,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
 
                         {/* Minimal Action Row */}
                         <div className="flex items-center justify-between pt-2 text-xs font-semibold">
-                          <span className="inline-flex items-center gap-1 text-[#4b6cb7] dark:text-[#7aa2f7]">
+                          <span className="inline-flex items-center gap-1 text-zinc-900 dark:text-white">
                             Walkthrough <ArrowRight className="h-3.5 w-3.5" />
                           </span>
                           <a
@@ -455,7 +455,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                           key={p.id}
                           className={`h-1.5 rounded-full transition-all ${
                             idx === mobileProjectIdx
-                              ? "w-5 bg-[#4b6cb7] dark:bg-[#7aa2f7]"
+                              ? "w-5 bg-zinc-900 dark:bg-white"
                               : "w-1.5 bg-zinc-300 dark:bg-zinc-600"
                           }`}
                         />
@@ -540,7 +540,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
-                      <span className="font-mono font-semibold text-[#4b6cb7] dark:text-[#7aa2f7]">
+                      <span className="font-mono font-semibold text-zinc-900 dark:text-white">
                         {project.variants.engineer.badge}
                       </span>
                       <span>{project.year}</span>
@@ -561,7 +561,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                     </span>
 
                     <div className="flex items-center gap-3 text-xs font-semibold">
-                      <span className="text-[#4b6cb7] transition group-hover:translate-x-0.5 dark:text-[#7aa2f7]">
+                      <span className="text-zinc-900 transition group-hover:translate-x-0.5 dark:text-white">
                         Details →
                       </span>
                       <a
@@ -588,7 +588,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         <section id="moss" className="scroll-mt-24 space-y-9 sm:space-y-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
                 About
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">

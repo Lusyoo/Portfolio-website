@@ -728,7 +728,7 @@ export function HeroSlimePlayground() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 2, scale: 0.9 }}
                   transition={{ duration: 0.14 }}
-                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-emerald-700 shadow-[2px_2px_0_#111114] dark:border-emerald-400/80 dark:bg-zinc-900 dark:text-[#4ef0a8]"
+                  className="pointer-events-none mr-5 mb-0.5 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)]"
                 >
                   Psst... let us out?
                 </motion.span>

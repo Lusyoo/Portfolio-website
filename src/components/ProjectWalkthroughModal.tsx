@@ -164,7 +164,7 @@ export function ProjectWalkthroughModal({
             {/* Body: Clean Hex Walkthrough + Minimal Underline Tabs */}
             <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6 sm:px-8">
               {/* Hex commentary */}
-              <div className="flex items-start gap-3.5 rounded-2xl bg-[#7aa2f7]/[0.07] px-4 py-3.5 sm:items-center">
+              <div className="flex items-start gap-3.5 rounded-2xl bg-zinc-100/80 px-4 py-3.5 dark:bg-white/[0.04] sm:items-center">
                 <div className="shrink-0">
                   <SlimeAvatar
                     slimeId="engineer"
@@ -174,7 +174,7 @@ export function ProjectWalkthroughModal({
                   />
                 </div>
                 <div className="min-w-0 space-y-0.5">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4b6cb7] dark:text-[#7aa2f7]">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     Hex
                   </div>
                   <AnimatePresence mode="wait" initial={false}>
@@ -209,7 +209,7 @@ export function ProjectWalkthroughModal({
                       onClick={() => handleStep(idx)}
                       className={`relative flex-1 whitespace-nowrap pb-3 text-center text-xs font-semibold transition sm:text-sm ${
                         isActive
-                          ? "text-[#4b6cb7] dark:text-[#7aa2f7]"
+                          ? "text-zinc-950 dark:text-white"
                           : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
                       }`}
                     >
@@ -217,7 +217,7 @@ export function ProjectWalkthroughModal({
                       {isActive && (
                         <motion.span
                           layoutId="walkthrough-tab-underline"
-                          className="absolute inset-x-0 -bottom-px h-0.5 bg-[#4b6cb7] dark:bg-[#7aa2f7]"
+                          className="absolute inset-x-0 -bottom-px h-0.5 bg-zinc-950 dark:bg-white"
                         />
                       )}
                     </button>
