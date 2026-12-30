@@ -21,7 +21,6 @@ const NAV_LINKS = [
   { id: "pip", label: "Experience", href: "#pip", dot: "#ff74b8" },
   { id: "hex", label: "Projects", href: "#hex", dot: "#7aa2f7" },
   { id: "moss", label: "About", href: "#moss", dot: "#4ef0a8" },
-  { id: "sol", label: "Services", href: "#sol", dot: "#e4e4e7" },
   { id: "contact", label: "Contact", href: "#contact", dot: null },
 ];
 

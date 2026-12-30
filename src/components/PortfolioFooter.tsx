@@ -22,7 +22,6 @@ const SECTION_LINKS = [
   { label: "Experience", href: "#pip" },
   { label: "Projects", href: "#hex" },
   { label: "About", href: "#moss" },
-  { label: "Services", href: "#sol" },
 ];
 
 export function PortfolioFooter({ data }: PortfolioFooterProps) {

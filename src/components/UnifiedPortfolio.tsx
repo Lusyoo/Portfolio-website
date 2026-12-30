@@ -81,15 +81,6 @@ const PROJECT_MEDIA: Record<
   },
 };
 
-const SOL_SERVICE_LINES: Record<string, string> = {
-  "srv-web":
-    "A fast, responsive website for your business so customers can find and contact you easily.",
-  "srv-collab":
-    "Need an extra developer on your team? James plugs right into Git, PRs, and your stack.",
-  "srv-custom":
-    "Got a specific tool or workflow in mind? We scope it clearly and build it around how you work.",
-};
-
 const MOSS_HOBBY_LINES: string[] = [
   "Touch grass time! Fresh air, trees, and hanging out with family and friends.",
   "Dungeon Odyssey is peak! That's literally why the four of us exist here.",
@@ -103,7 +94,6 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
   );
   const [prepHoverLine, setPrepHoverLine] = useState<string | null>(null);
   const [hexHoverLine, setHexHoverLine] = useState<string | null>(null);
-  const [solHoverLine, setSolHoverLine] = useState<string | null>(null);
   const [mossHoverLine, setMossHoverLine] = useState<string | null>(null);
   const [photoMissing, setPhotoMissing] = useState(false);
   const [mobileProjectIdx, setMobileProjectIdx] = useState(0);
@@ -630,66 +620,6 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
                       {hobby.description}
                     </p>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ============================================================
-            SECTION 4: SERVICES (Secondary, below hiring sections)
-           ============================================================ */}
-        <section id="sol" className="scroll-mt-24 space-y-9 sm:space-y-10">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                Services · Select Freelance
-              </p>
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
-                Also Available For
-              </h2>
-            </div>
-            <SectionSlimeBubble
-              slimeId="client"
-              line="Straightforward scope, clear timelines, clean handoff."
-              activeLine={solHoverLine}
-            />
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {data.services.map((service) => {
-              const line = SOL_SERVICE_LINES[service.id] ?? service.idealFor;
-              return (
-                <div
-                  key={service.id}
-                  onMouseEnter={() => setSolHoverLine(line)}
-                  onMouseLeave={() => setSolHoverLine(null)}
-                  onClick={() =>
-                    setSolHoverLine((prev) => (prev === line ? null : line))
-                  }
-                  className="flex flex-col justify-between rounded-3xl border border-zinc-200/80 bg-zinc-50/40 p-6 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-zinc-400/70 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/30 sm:p-7"
-                >
-                  <div className="space-y-3">
-                    <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                      {service.timeline}
-                    </span>
-                    <h3 className="text-lg font-bold tracking-tight text-zinc-950 dark:text-white">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      {service.idealFor}
-                    </p>
-                  </div>
-
-                  <a
-                    href={`mailto:${data.owner.email}?subject=${encodeURIComponent(
-                      service.title
-                    )}`}
-                    onClick={(e) => e.stopPropagation()}
-                    className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-zinc-950 hover:underline dark:text-white"
-                  >
-                    Inquire <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
                 </div>
               );
             })}
