@@ -622,15 +622,40 @@ export function HeroSlimePlayground() {
     }));
   };
 
+  // Suppress overlapping speech bubbles when two slimes are close horizontally
+  const visiblePops: Record<SlimeId, boolean> = {
+    recruiter: Boolean(uiActors.recruiter.pop),
+    engineer: Boolean(uiActors.engineer.pop),
+    client: Boolean(uiActors.client.pop),
+    curious: Boolean(uiActors.curious.pop),
+  };
+  if (phase !== "hidden") {
+    // Higher zIndex wins when two talking slimes are within 24vw of each other
+    const byPriority = [...SLIME_ORDER].sort(
+      (a, b) => DEPTH_LANE[b].zIndex - DEPTH_LANE[a].zIndex
+    );
+    const shownXs: number[] = [];
+    for (const id of byPriority) {
+      if (!visiblePops[id]) continue;
+      const x = actorsRef.current[id].x;
+      if (shownXs.some((sx) => Math.abs(sx - x) < 24)) {
+        visiblePops[id] = false;
+      } else {
+        shownXs.push(x);
+      }
+    }
+  }
+
   return (
     <div
       ref={stageRef}
       aria-label="Playful Slime Council roaming strip"
-      className="relative left-1/2 isolate z-0 h-24 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-28"
+      className="relative left-1/2 isolate z-0 h-28 w-screen -ml-[50vw] overflow-x-clip overflow-y-visible select-none sm:h-32"
     >
       {SLIME_ORDER.map((id) => {
         const actor = uiActors[id];
         const lane = DEPTH_LANE[id];
+        const showPop = visiblePops[id] && phase !== "hidden";
         return (
           <div
             key={id}
@@ -649,21 +674,21 @@ export function HeroSlimePlayground() {
             }`}
           >
             <AnimatePresence>
-              {actor.pop && phase !== "hidden" && (
+              {showPop && (
                 <motion.span
                   key={`${id}-${actor.pop}`}
                   initial={{ opacity: 0, y: 4, scale: 0.7 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.8 }}
                   transition={{ duration: 0.16 }}
-                  className="pointer-events-none -mb-2 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-1.5 py-0.5 font-mono text-[9px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:mb-1 sm:text-[10px]"
+                  className="pointer-events-none -mb-1 whitespace-nowrap rounded-md border-2 border-zinc-900 bg-white px-1.5 py-0.5 font-mono text-[9px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:mb-1 sm:text-[10px]"
                 >
                   {actor.pop}
                 </motion.span>
               )}
             </AnimatePresence>
 
-            <div className="relative scale-[0.78] origin-bottom sm:scale-100">
+            <div className="relative scale-[0.74] origin-bottom sm:scale-100">
               <SlimeAvatar
                 slimeId={id}
                 size={72}
@@ -722,7 +747,7 @@ export function HeroSlimePlayground() {
         )}
       </AnimatePresence>
 
-      {/* Roam state: comic speech stamp to send the slimes back inside */}
+      {/* Roam state: comic speech stamp docked cleanly above the walking lane on top-right */}
       <AnimatePresence>
         {phase === "roam" && (
           <motion.button
@@ -730,11 +755,11 @@ export function HeroSlimePlayground() {
             type="button"
             onClick={handleHideSlimes}
             aria-label="Send the roaming slimes back inside"
-            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            initial={{ opacity: 0, y: -4, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.9 }}
+            exit={{ opacity: 0, y: -4, scale: 0.9 }}
             transition={{ duration: 0.18 }}
-            className="absolute bottom-3 right-3 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-md border-2 border-zinc-900 bg-white px-2.5 py-1 font-mono text-[11px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-2 active:translate-y-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:right-4"
+            className="absolute top-0 right-4 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-2 active:translate-y-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:right-6 sm:px-2.5 sm:py-1 sm:text-[11px]"
           >
             <span>BACK INSIDE!</span>
             <span aria-hidden="true">→</span>
