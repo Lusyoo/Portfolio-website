@@ -761,8 +761,8 @@ export function HeroSlimePlayground() {
             transition={{ duration: 0.18 }}
             className="absolute top-0 right-4 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-md border-2 border-zinc-900 bg-white px-2 py-0.5 font-mono text-[10px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-2 active:translate-y-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:right-6 sm:px-2.5 sm:py-1 sm:text-[11px]"
           >
-            <span>BACK INSIDE!</span>
-            <span aria-hidden="true">→</span>
+            <span>zZz</span>
+            <span>NAP TIME!</span>
           </motion.button>
         )}
       </AnimatePresence>
