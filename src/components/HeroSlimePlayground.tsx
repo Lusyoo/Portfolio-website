@@ -722,22 +722,22 @@ export function HeroSlimePlayground() {
         )}
       </AnimatePresence>
 
-      {/* Roam state: subtle right-edge pill to send the slimes back inside */}
+      {/* Roam state: comic speech stamp to send the slimes back inside */}
       <AnimatePresence>
         {phase === "roam" && (
           <motion.button
-            key="hide-slimes-pill"
+            key="hide-slimes-stamp"
             type="button"
             onClick={handleHideSlimes}
-            aria-label="Hide the roaming slimes"
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 16 }}
-            transition={{ duration: 0.2 }}
-            className="absolute bottom-3 right-3 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-zinc-300/90 bg-white/85 px-3 py-1 font-mono text-[11px] font-semibold text-zinc-700 shadow-sm backdrop-blur-sm transition hover:border-emerald-500/60 hover:text-zinc-950 dark:border-white/15 dark:bg-zinc-900/85 dark:text-zinc-300 dark:hover:border-emerald-400/50 dark:hover:text-white sm:right-4"
+            aria-label="Send the roaming slimes back inside"
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.9 }}
+            transition={{ duration: 0.18 }}
+            className="absolute bottom-3 right-3 z-[50] inline-flex cursor-pointer items-center gap-1.5 rounded-md border-2 border-zinc-900 bg-white px-2.5 py-1 font-mono text-[11px] font-black text-zinc-950 shadow-[2px_2px_0_#111114] transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-2 active:translate-y-0 dark:border-white/80 dark:bg-zinc-900 dark:text-white dark:shadow-[2px_2px_0_rgba(255,255,255,0.2)] sm:right-4"
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span>Hide slimes</span>
+            <span>BACK INSIDE!</span>
+            <span aria-hidden="true">→</span>
           </motion.button>
         )}
       </AnimatePresence>
