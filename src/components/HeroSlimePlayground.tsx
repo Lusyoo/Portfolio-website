@@ -764,6 +764,11 @@ export function HeroSlimePlayground() {
           >
             <span>zZz</span>
             <span className="hidden sm:inline">NAP TIME!</span>
+            {/* Comic dialogue pointer pointing right */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-t-2 border-r-2 border-zinc-900 bg-white dark:border-white/80 dark:bg-zinc-900"
+            />
           </motion.button>
         )}
       </AnimatePresence>
