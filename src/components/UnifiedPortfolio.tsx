@@ -147,8 +147,8 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
 
               <p className="max-w-xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
                 BSIT junior and former Backend AI Engineering Intern at FlyRank
-                AI. Open to software engineering internships and junior
-                developer roles.
+                AI. Open to software engineering internships, junior developer
+                roles, collaborations, and projects.
               </p>
 
               <div className="flex items-center gap-3 pt-2 sm:gap-5">
