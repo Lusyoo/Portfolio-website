@@ -255,7 +255,10 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               <span className="hidden sm:inline" aria-hidden="true">·</span>
               <span>{data.owner.location}</span>
             </div>
-            <span>© {new Date().getFullYear()} {data.owner.name}.</span>
+            <span>
+              © {new Date().getFullYear()}
+              <span className="sm:hidden"> {data.owner.name}.</span>
+            </span>
           </div>
         </div>
       </footer>
