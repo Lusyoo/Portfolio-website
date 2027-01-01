@@ -337,7 +337,7 @@
     {
       "id": "srv-collab",
       "title": "Project Collaboration",
-      "idealFor": "Teams, founders, or developers looking for an extra hand on web apps or backend APIs.",
+      "idealFor": "Teams, founders, or developers looking for someone to build projects with.",
       "timeline": "Flexible",
       "deliverables": [
         "Feature development in TypeScript, Angular, React, or Spring Boot",
