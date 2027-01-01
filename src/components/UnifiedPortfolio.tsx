@@ -119,7 +119,7 @@ export function UnifiedPortfolio({ data }: UnifiedPortfolioProps) {
         {/* ============================================================
             HERO — Direct, Minimalist Above-the-Fold
            ============================================================ */}
-        <section id="hero" className="space-y-8">
+        <section id="hero" className="space-y-12 sm:space-y-14">
           {/* Open Full-Width Roaming Slime Playground */}
           <HeroSlimePlayground />
 
