@@ -22,6 +22,7 @@ const SECTION_LINKS = [
   { label: "Experience", href: "#pip" },
   { label: "Projects", href: "#hex" },
   { label: "About", href: "#moss" },
+  { label: "Services", href: "#sol" },
 ];
 
 export function PortfolioFooter({ data }: PortfolioFooterProps) {
@@ -215,7 +216,7 @@ export function PortfolioFooter({ data }: PortfolioFooterProps) {
               className="inline-flex items-center gap-1.5 rounded-full border border-zinc-900/20 px-4 py-2 text-xs font-semibold text-zinc-900 transition hover:bg-zinc-900 hover:text-white dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-zinc-950"
             >
               <Mail className="h-3.5 w-3.5" />
-              Email Me
+              Email
             </a>
             <a
               href={data.owner.github}
